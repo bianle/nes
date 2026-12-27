@@ -2,9 +2,9 @@ import { Menu, Search, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import SimpleBar from 'simplebar-react'
-import AccentPicker from '../components/AccentPicker'
 import { PixelPadIcon } from '../components/PixelArt'
 import RetroSoundToggle from '../components/RetroSoundToggle'
+import ThemeToggle from '../components/ThemeToggle'
 import { useGlobalSearch } from '../context/GlobalSearchContext'
 
 function navLinkClassName({ isActive }: { isActive: boolean }) {
@@ -71,7 +71,7 @@ export default function AppLayout() {
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
                   <div className="hidden items-center gap-1.5 sm:flex">
-                    <AccentPicker />
+                    <ThemeToggle />
                     <RetroSoundToggle />
                   </div>
                   <button
@@ -114,7 +114,8 @@ export default function AppLayout() {
                   </NavLink>
                 </nav>
                 <div className="mt-3 flex items-center gap-3 border-t border-[var(--border)] pt-3">
-                  <AccentPicker />
+                  <span className="text-xs text-[var(--text-muted)]">主题</span>
+                  <ThemeToggle />
                   <RetroSoundToggle />
                 </div>
               </div>
