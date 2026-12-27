@@ -24,7 +24,7 @@ export default function AppLayout() {
         <div className="flex min-h-full flex-col">
           <header className="sticky top-0 z-20 shrink-0 border-b-2 border-[var(--border)] bg-[var(--bg)]">
             <div className="h-1 w-full bg-[repeating-linear-gradient(90deg,var(--accent)_0_18px,var(--gold)_18px_36px)]" />
-            <div className="mx-auto flex h-12 max-w-[min(1200px,100%)] items-center gap-4 px-4 sm:px-5">
+            <div className="mx-auto flex h-12 w-full max-w-[min(1240px,100%)] items-center gap-4 px-4 sm:px-5">
               <Link
                 to="/"
                 className="group inline-flex min-w-0 shrink items-center gap-2 font-semibold tracking-tight text-[var(--text-h)] no-underline transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
@@ -122,7 +122,7 @@ export default function AppLayout() {
             <Outlet />
           </main>
           <footer className="hidden shrink-0 border-t border-dashed border-[var(--border)] bg-[var(--bg)] py-5 text-center text-xs text-[var(--text-muted)] sm:block">
-            <div className="mx-auto max-w-[min(1200px,100%)] px-4 sm:px-5">
+            <div className="mx-auto w-full max-w-[min(1240px,100%)] px-4 sm:px-5">
               <p className="m-0 leading-relaxed">
                 <a
                   href="https://bianle.me"

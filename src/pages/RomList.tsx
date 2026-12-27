@@ -5,7 +5,7 @@ import { roms } from '../data/roms'
 
 export default function RomList() {
   return (
-    <div className="flex flex-1 flex-col px-5 pb-12 pt-5 text-left">
+    <div className="flex flex-1 flex-col px-4 pb-12 pt-5 text-left sm:px-5">
       <section className="pixel-grid relative mx-auto mb-5 w-full max-w-[min(1200px,100%)] overflow-hidden  border-2 border-[var(--accent-border)] bg-[var(--surface)] px-5 py-5 shadow-[var(--shadow-sm)] sm:px-7">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-[repeating-linear-gradient(90deg,var(--accent)_0_18px,var(--gold)_18px_36px)]" />
         <div className="relative flex items-center gap-5">

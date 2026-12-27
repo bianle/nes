@@ -1,6 +1,6 @@
 export default function AboutPage() {
   return (
-    <div className="flex flex-1 flex-col px-5 pb-12 pt-5 text-left">
+    <div className="flex flex-1 flex-col px-4 pb-12 pt-5 text-left sm:px-5">
       <article className="mx-auto w-full max-w-[min(40rem,100%)]">
         <h1 className="mb-6 mt-0 text-2xl font-medium tracking-tight text-[var(--text-h)]">
           关于本站

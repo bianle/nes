@@ -1,9 +1,10 @@
 import {
+  ArrowLeft,
+  ArrowRight,
   Check,
   Keyboard,
   Loader2,
   Maximize,
-  Minimize,
   RotateCcw,
   X,
 } from 'lucide-react'
@@ -19,7 +20,9 @@ import {
 } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import type { Browser } from 'jsnes'
-import { getRomById } from '../data/roms'
+import { PixelStar } from '../components/PixelArt'
+import { RomCoverThumb } from '../components/RomCoverThumb'
+import { getRomById, roms } from '../data/roms'
 import {
   assignBinding,
   BTN,
@@ -619,12 +622,44 @@ export default function GamePage() {
     },
   })
 
+  const romIndex = roms.findIndex((r) => r.id === rom.id)
+  const prevRom = roms[(romIndex - 1 + roms.length) % roms.length]
+  const nextRom = roms[(romIndex + 1) % roms.length]
+  const relatedRoms = roms
+    .filter(
+      (r) =>
+        r.id !== rom.id &&
+        r.tags.some((tag) => rom.tags.includes(tag)),
+    )
+    .slice(0, 4)
+  const keyHintClass =
+    'inline-flex min-w-5 items-center justify-center border border-[var(--border)] bg-[var(--surface-2)] px-1 py-0.5 text-xs leading-none text-[var(--text-h)]'
+
   return (
-    <div className="flex min-h-full flex-col px-4 pb-6 pt-5 text-left">
-      <h1 className="sr-only">{rom.title}</h1>
+    <div className="flex min-h-full flex-col px-4 pb-12 pt-5 text-left sm:px-5">
+      <div className="mx-auto mb-4 flex w-full max-w-[min(1200px,100%)] items-center justify-between gap-3">
+        <Link
+          to="/"
+          className="pixel-ui inline-flex items-center gap-1.5 border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs text-[var(--text-h)] no-underline shadow-[2px_2px_0_var(--gold)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+        >
+          <ArrowLeft className="size-3.5 shrink-0" strokeWidth={2} aria-hidden />
+          返回游戏库
+        </Link>
+        <button
+          type="button"
+          className="pixel-ui inline-flex items-center gap-1.5 border-2 border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs text-[var(--text-h)] shadow-[2px_2px_0_var(--gold)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          aria-label="全屏"
+          title="全屏（也可双击画面）"
+          onClick={toggleGameFullscreen}
+        >
+          <Maximize className="size-3.5 shrink-0" strokeWidth={2} aria-hidden />
+          全屏
+        </button>
+      </div>
+      <div className="mx-auto grid w-full max-w-[min(1200px,100%)] grid-cols-1 gap-6 lg:grid-cols-[minmax(0,760px)_24.5rem] lg:items-start lg:justify-between lg:gap-x-12">
       <div
         ref={gameFrameRef}
-        className={`relative mx-auto flex w-full max-w-[min(760px,100%)] flex-col [&:fullscreen]:h-screen [&:fullscreen]:min-h-0 [&:fullscreen]:w-screen [&:fullscreen]:max-w-none [&:fullscreen]:bg-black ${
+        className={`relative flex w-full max-w-[min(760px,100%)] flex-col [&:fullscreen]:h-screen [&:fullscreen]:min-h-0 [&:fullscreen]:w-screen [&:fullscreen]:max-w-none [&:fullscreen]:bg-black ${
           pseudoFullscreen ? 'game-frame-pseudo' : ''
         } ${isFullscreen ? 'touch-none' : ''}`}
       >
@@ -692,56 +727,6 @@ export default function GamePage() {
             aria-label={`${rom.title} 游戏画面`}
             onPointerUp={handleCanvasPointerUp}
           />
-        </div>
-
-        <div
-          className={`z-[2] w-full shrink-0 items-center justify-center gap-2 border-t-2 border-[var(--accent-border)] bg-[#120d0b] px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] ${
-            isFullscreen || isTouchDevice ? 'hidden' : 'flex'
-          }`}
-          role="toolbar"
-          aria-label="游戏工具"
-        >
-          <div
-            className="pixel-ui flex flex-1 items-center gap-1.5 pl-1 text-xs tracking-[0.16em] text-[#e3ad4b]"
-            aria-hidden
-          >
-            <span className="size-1.5 rounded-full bg-[#f05a4b] shadow-[0_0_6px_#f05a4b]" />
-            <span className="hidden sm:inline">POWER</span>
-          </div>
-          <button
-            type="button"
-            className={`size-9 shrink-0 items-center justify-center  border border-transparent text-[#e3ad4b] transition-colors hover:border-[var(--accent-border)] hover:bg-white/10 hover:text-[#ffd27a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
-              isTouchDevice ? 'hidden' : 'inline-flex'
-            }`}
-            aria-label="自定义按键"
-            aria-expanded={keysHelpOpen}
-            aria-haspopup="dialog"
-            aria-controls={keysHelpOpen ? 'keys-help-dialog' : undefined}
-            title="自定义按键"
-            onClick={() => setKeysHelpOpen(true)}
-          >
-            <Keyboard size={20} strokeWidth={2} aria-hidden />
-          </button>
-          <button
-            type="button"
-            className="inline-flex size-9 shrink-0 items-center justify-center  border border-transparent text-[#e3ad4b] transition-colors hover:border-[var(--accent-border)] hover:bg-white/10 hover:text-[#ffd27a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-            aria-label={isFullscreen ? '退出全屏' : '全屏'}
-            aria-pressed={isFullscreen}
-            title={isFullscreen ? '退出全屏' : '全屏'}
-            onClick={toggleGameFullscreen}
-          >
-            {gameFullscreen ? (
-              <Minimize size={20} strokeWidth={2} aria-hidden />
-            ) : (
-              <Maximize size={20} strokeWidth={2} aria-hidden />
-            )}
-          </button>
-          <div
-            className="pixel-ui flex flex-1 items-center justify-end gap-1.5 pr-1 text-xs tracking-[0.16em] text-zinc-500"
-            aria-hidden
-          >
-            <span className="hidden sm:inline">8-BIT</span>
-          </div>
         </div>
 
         <div
@@ -856,6 +841,160 @@ export default function GamePage() {
             </div>
           </div>
         </div>
+      </div>
+
+      <aside className="flex min-w-0 flex-col gap-4">
+        <section className="relative border-2 border-[var(--accent-border)] bg-[var(--surface)] p-4 pt-5 shadow-[var(--shadow-sm)]">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-[repeating-linear-gradient(90deg,var(--accent)_0_18px,var(--gold)_18px_36px)]" />
+          <div className="flex items-center justify-between gap-2">
+            <span className="pixel-ui text-xs tracking-[0.18em] text-[var(--accent)]">
+              NOW PLAYING
+            </span>
+            <span className="flex items-center gap-2">
+              <span className="pixel-ui text-xs tracking-[0.16em] text-[var(--gold)]">
+                NO.{String(romIndex + 1).padStart(2, '0')}
+              </span>
+              <PixelStar className="h-3 w-3 text-[var(--gold)]" />
+            </span>
+          </div>
+          <div className="mt-3 flex items-start gap-3">
+            <RomCoverThumb
+              cover={rom.cover}
+              className="aspect-[3/4] w-16 shrink-0 overflow-hidden border-2 border-[var(--border)] bg-[#0d0e12] shadow-[2px_2px_0_var(--gold)]"
+              imgClassName="block h-full w-full object-cover"
+            />
+            <div className="min-w-0 flex-1">
+              <h1 className="pixel-text m-0 text-2xl leading-tight tracking-[0.02em] text-[var(--text-h)]">
+                {rom.title}
+              </h1>
+              {rom.tags.length > 0 && (
+                <div className="mt-2 flex flex-wrap gap-1">
+                  {rom.tags.map((tag, i) => (
+                    <span
+                      key={`${rom.id}-${tag}-${i}`}
+                      className="pixel-ui border border-[var(--accent-border)] bg-[var(--accent-soft)] px-1.5 py-0.5 text-xs leading-none text-[var(--accent)]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-[var(--text-muted)]">
+            {rom.description}
+          </p>
+        </section>
+
+        {!isTouchDevice && (
+          <section className="border-2 border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-sm)]">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="m-0 text-2xl leading-none text-[var(--text-h)]">
+                操作
+              </h2>
+              <button
+                type="button"
+                className="pixel-ui inline-flex items-center gap-1.5 border-2 border-[var(--border)] bg-[var(--surface-2)] px-2 py-1 text-xs text-[var(--text-h)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                onClick={() => setKeysHelpOpen(true)}
+              >
+                <Keyboard className="size-3.5 shrink-0" strokeWidth={2} aria-hidden />
+                自定义
+              </button>
+            </div>
+            <dl className="m-0 mt-3 grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 text-xs">
+              <dt className="m-0 text-[var(--text-muted)]">移动</dt>
+              <dd className="m-0 flex flex-wrap items-center gap-1">
+                <span className={keyHintClass}>
+                  ↑{keyCodeToLabel(bindings.p1.up)}
+                </span>
+                <span className={keyHintClass}>
+                  ↓{keyCodeToLabel(bindings.p1.down)}
+                </span>
+                <span className={keyHintClass}>
+                  ←{keyCodeToLabel(bindings.p1.left)}
+                </span>
+                <span className={keyHintClass}>
+                  →{keyCodeToLabel(bindings.p1.right)}
+                </span>
+              </dd>
+              <dt className="m-0 text-[var(--text-muted)]">A / B</dt>
+              <dd className="m-0 flex items-center gap-1">
+                <span className={keyHintClass}>
+                  {keyCodeToLabel(bindings.p1.a)}
+                </span>
+                <span className={keyHintClass}>
+                  {keyCodeToLabel(bindings.p1.b)}
+                </span>
+              </dd>
+              <dt className="m-0 text-[var(--text-muted)]">Select / Start</dt>
+              <dd className="m-0 flex items-center gap-1">
+                <span className={keyHintClass}>
+                  {keyCodeToLabel(bindings.p1.select)}
+                </span>
+                <span className={keyHintClass}>
+                  {keyCodeToLabel(bindings.p1.start)}
+                </span>
+              </dd>
+            </dl>
+            <p className="m-0 mt-3 text-xs text-[var(--text-muted)]">
+              双击画面切换全屏
+            </p>
+          </section>
+        )}
+
+        <section className="border-2 border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-sm)]">
+          <h2 className="m-0 text-2xl leading-none text-[var(--text-h)]">
+            换一盘
+          </h2>
+          <div className="mt-3 flex items-center gap-2">
+            <Link
+              to={`/game/${prevRom.id}`}
+              className="pixel-ui inline-flex flex-1 items-center justify-center gap-1 border-2 border-[var(--border)] bg-[var(--surface-2)] px-2 py-1.5 text-xs text-[var(--text-h)] no-underline transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            >
+              <ArrowLeft className="size-3 shrink-0" strokeWidth={2} aria-hidden />
+              上一盘
+            </Link>
+            <Link
+              to={`/game/${nextRom.id}`}
+              className="pixel-ui inline-flex flex-1 items-center justify-center gap-1 border-2 border-[var(--border)] bg-[var(--surface-2)] px-2 py-1.5 text-xs text-[var(--text-h)] no-underline transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            >
+              下一盘
+              <ArrowRight className="size-3 shrink-0" strokeWidth={2} aria-hidden />
+            </Link>
+          </div>
+          {relatedRoms.length > 0 && (
+            <>
+              <p className="m-0 mb-2 mt-4 text-xs text-[var(--text-muted)]">
+                同类游戏
+              </p>
+              <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+                {relatedRoms.map((r) => (
+                  <li key={r.id}>
+                    <Link
+                      to={`/game/${r.id}`}
+                      className="flex items-center gap-2.5 border border-transparent px-1.5 py-1.5 text-xs text-[var(--text-h)] no-underline transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                    >
+                      <RomCoverThumb
+                        cover={r.cover}
+                        className="aspect-[3/4] w-8 shrink-0 overflow-hidden border border-[var(--border)] bg-[#0d0e12]"
+                        imgClassName="block h-full w-full object-cover"
+                      />
+                      <span className="pixel-ui line-clamp-1 min-w-0 flex-1">
+                        {r.title}
+                      </span>
+                      <ArrowRight
+                        className="size-3 shrink-0 text-[var(--gold)]"
+                        strokeWidth={2}
+                        aria-hidden
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+      </aside>
       </div>
 
       {keysHelpOpen && (
