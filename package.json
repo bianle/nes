@@ -14,6 +14,7 @@
     "@fontsource/fusion-pixel-12px-proportional-sc": "^6.0.0",
     "jsnes": "^2.0.0",
     "lucide-react": "^0.577.0",
+    "pixelarticons": "^2.4.2",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-router-dom": "^7.13.1",

@@ -1,9 +1,7 @@
 import { Fragment } from 'react'
 import { Link, Outlet } from 'react-router-dom'
-import {
-  PixelExternalLink,
-  PixelSearch,
-} from '../components/PixelArt'
+import { ExternalLink } from 'pixelarticons/react/ExternalLink.js'
+import { Search } from 'pixelarticons/react/Search.js'
 import SimpleBar from 'simplebar-react'
 import { PixelPadIcon } from '../components/PixelArt'
 import RetroSoundToggle from '../components/RetroSoundToggle'
@@ -24,7 +22,7 @@ export default function AppLayout() {
         <div className="flex min-h-[100svh] flex-col">
           <header className="sticky top-0 z-20 shrink-0 border-b-2 border-[var(--border)] bg-[var(--bg)]">
             <div className="h-1 w-full bg-[repeating-linear-gradient(90deg,var(--accent)_0_18px,var(--gold)_18px_36px)]" />
-            <div className="mx-auto flex h-12 w-full max-w-[min(1240px,100%)] items-center gap-2 px-4 sm:gap-4 sm:px-5">
+            <div className="mx-auto flex h-14 w-full max-w-[min(1240px,100%)] items-center gap-2 px-4 sm:gap-4 sm:px-5">
               <Link
                 to="/"
                 className="group inline-flex min-w-0 shrink items-center gap-2 font-semibold tracking-tight text-[var(--text-h)] no-underline transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
@@ -39,7 +37,7 @@ export default function AppLayout() {
               <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
                 <button
                   type="button"
-                  className={`inline-flex h-7 min-h-7 shrink-0 items-center gap-1.5 border-2 px-2 text-xs leading-none shadow-[2px_2px_0_var(--gold)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:gap-2 sm:px-2.5 ${
+                  className={`inline-flex h-8 min-h-8 shrink-0 items-center gap-1.5 border-2 px-2 text-xs leading-none shadow-[2px_2px_0_var(--gold)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:gap-2 sm:px-2.5 ${
                     isOpen
                       ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
                       : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-muted)] hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]'
@@ -50,7 +48,7 @@ export default function AppLayout() {
                   title="搜索（Ctrl+K）"
                   onClick={() => (isOpen ? close() : open())}
                 >
-                  <PixelSearch className="size-3 shrink-0" />
+                  <Search className="size-6 shrink-0" aria-hidden />
                   <span className="hidden select-none text-xs leading-none sm:inline">
                     Ctrl K
                   </span>
@@ -88,7 +86,7 @@ export default function AppLayout() {
                         className="pixel-ui inline-flex items-center gap-1 tracking-[0.12em] no-underline transition-colors hover:text-[var(--accent)]"
                       >
                         {link.label}
-                        <PixelExternalLink className="size-3 shrink-0" />
+                        <ExternalLink className="size-3 shrink-0" aria-hidden />
                       </a>
                     )}
                   </Fragment>
