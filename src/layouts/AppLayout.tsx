@@ -7,10 +7,10 @@ import RetroSoundToggle from '../components/RetroSoundToggle'
 import { useGlobalSearch } from '../context/GlobalSearchContext'
 
 function navLinkClassName({ isActive }: { isActive: boolean }) {
-  return `pixel-ui inline-flex h-6 items-center text-xs font-semibold leading-none no-underline transition-colors focus-visible: focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+  return `pixel-ui inline-flex h-6 min-h-6 shrink-0 items-center self-start border-2 px-2 text-xs leading-none tracking-wider no-underline shadow-[2px_2px_0_var(--gold)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:self-auto sm:px-2.5 ${
     isActive
-      ? 'text-[var(--accent)] underline decoration-2 underline-offset-[6px] decoration-[var(--gold)]'
-      : 'text-[var(--text-muted)] hover:text-[var(--accent)]'
+      ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
+      : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-muted)] hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]'
   }`
 }
 
@@ -37,7 +37,7 @@ export default function AppLayout() {
                 </span>
               </Link>
               <div className="flex min-w-0 flex-1 items-center justify-end gap-3 sm:gap-5">
-                <div className="flex min-w-0 items-center gap-5 sm:gap-7">
+                <div className="flex min-w-0 items-center gap-2 sm:gap-3">
                   <button
                     type="button"
                     className={`inline-flex h-6 min-h-6 shrink-0 items-center gap-1.5 border-2 px-2 text-xs leading-none shadow-[2px_2px_0_var(--gold)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:gap-2 sm:px-2.5 ${
@@ -57,7 +57,7 @@ export default function AppLayout() {
                     </span>
                   </button>
                   <nav
-                    className="hidden shrink-0 items-center gap-5 sm:flex sm:gap-7"
+                    className="hidden shrink-0 items-center gap-2 sm:flex sm:gap-3"
                     aria-label="主导航"
                   >
                     <NavLink to="/" end className={navLinkClassName}>
