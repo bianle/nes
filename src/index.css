@@ -22,10 +22,10 @@
   --shadow: 4px 4px 0 rgba(200, 50, 43, 0.18);
   --shadow-sm: 2px 2px 0 rgba(200, 50, 43, 0.16);
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
   --pixel: 'Fusion Pixel 12px Proportional SC', ui-monospace, 'Cascadia Mono',
     'Courier New', Consolas, monospace;
+  --sans: var(--pixel);
+  --mono: var(--pixel);
   --heading: var(--pixel);
 
   /* 16px：与 Tailwind rem 默认一致（如 h-6=24px）；正文字号见 body */
@@ -269,16 +269,16 @@
 
   body {
     @apply m-0 h-svh overflow-hidden bg-[var(--bg)];
-    font-family: var(--sans);
-    font-size: 1.125rem;
-    line-height: 145%;
-    letter-spacing: 0.18px;
+    font-family: var(--pixel);
+    font-size: 15px;
+    line-height: 175%;
+    letter-spacing: 0.2px;
     color: var(--text);
   }
 
   @media (max-width: 1024px) {
     body {
-      font-size: 1rem;
+      font-size: 14px;
     }
   }
 

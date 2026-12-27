@@ -66,7 +66,7 @@ export default function RomList() {
                     ))}
                   </div>
                 )}
-                <p className="line-clamp-2 text-[11px] leading-snug text-[var(--text-muted)] sm:text-xs">
+                <p className="line-clamp-2 text-xs leading-relaxed text-[var(--text-muted)]">
                   {rom.description}
                 </p>
               </div>
