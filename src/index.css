@@ -172,6 +172,19 @@
   transform: translate(-2px, -2px);
 }
 
+/* 移动端不支持原生全屏 API 时的 CSS 伪全屏兜底 */
+.game-frame-pseudo {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  margin: 0;
+  background: #000;
+  overscroll-behavior: contain;
+}
+
 .arcade-panel {
   border: 2px solid color-mix(in srgb, var(--accent) 55%, var(--border));
   background: color-mix(in srgb, var(--surface-2) 94%, transparent);

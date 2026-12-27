@@ -290,6 +290,7 @@ export default function GamePage() {
     action: PadAction
   } | null>(null)
   const [gameFullscreen, setGameFullscreen] = useState(false)
+  const [pseudoFullscreen, setPseudoFullscreen] = useState(false)
   const [isTouchDevice, setIsTouchDevice] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
@@ -304,6 +305,7 @@ export default function GamePage() {
   )
   const virtualPointerActionRef = useRef<Map<number, PadAction>>(new Map())
   const pressedVirtualActionsRef = useRef<Set<PadAction>>(new Set())
+  const lastCanvasTapRef = useRef(0)
   const keysHelpTitleId = useId()
 
   bindingsRef.current = bindings
@@ -370,6 +372,8 @@ export default function GamePage() {
     return () => window.removeEventListener('keydown', onKeyDown, true)
   }, [keyListen])
 
+  const isFullscreen = gameFullscreen || pseudoFullscreen
+
   useEffect(() => {
     const sync = () => {
       setGameFullscreen(document.fullscreenElement === gameFrameRef.current)
@@ -377,6 +381,15 @@ export default function GamePage() {
     document.addEventListener('fullscreenchange', sync)
     return () => document.removeEventListener('fullscreenchange', sync)
   }, [])
+
+  useEffect(() => {
+    if (!pseudoFullscreen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPseudoFullscreen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [pseudoFullscreen])
 
   useEffect(() => {
     const detectTouchDevice = () =>
@@ -497,10 +510,33 @@ export default function GamePage() {
   const toggleGameFullscreen = () => {
     const el = gameFrameRef.current
     if (!el) return
-    const done = document.fullscreenElement
-      ? document.exitFullscreen()
-      : el.requestFullscreen()
-    void done.catch(() => {})
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => {})
+      return
+    }
+    if (pseudoFullscreen) {
+      setPseudoFullscreen(false)
+      return
+    }
+    if (typeof el.requestFullscreen !== 'function') {
+      setPseudoFullscreen(true)
+      return
+    }
+    void el.requestFullscreen().catch(() => {
+      setPseudoFullscreen(true)
+    })
+  }
+
+  const handleCanvasPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'touch' && e.pointerType !== 'mouse') return
+    if (e.pointerType === 'mouse' && e.button !== 0) return
+    const now = Date.now()
+    if (now - lastCanvasTapRef.current < 350) {
+      lastCanvasTapRef.current = 0
+      toggleGameFullscreen()
+    } else {
+      lastCanvasTapRef.current = now
+    }
   }
 
   const resetKeyBindings = () => {
@@ -588,7 +624,9 @@ export default function GamePage() {
       <h1 className="sr-only">{rom.title}</h1>
       <div
         ref={gameFrameRef}
-        className="relative mx-auto flex w-full max-w-[min(760px,100%)] flex-col [&:fullscreen]:h-screen [&:fullscreen]:min-h-0 [&:fullscreen]:w-screen [&:fullscreen]:max-w-none [&:fullscreen]:bg-black"
+        className={`relative mx-auto flex w-full max-w-[min(760px,100%)] flex-col [&:fullscreen]:h-screen [&:fullscreen]:min-h-0 [&:fullscreen]:w-screen [&:fullscreen]:max-w-none [&:fullscreen]:bg-black ${
+          pseudoFullscreen ? 'game-frame-pseudo' : ''
+        } ${isFullscreen ? 'touch-none' : ''}`}
       >
         {loading && !error && (
           <div
@@ -630,25 +668,36 @@ export default function GamePage() {
         )}
         <div
           className={
-            gameFullscreen
-              ? 'flex min-h-0 flex-1 items-center justify-center'
+            isFullscreen
+              ? `flex min-h-0 flex-1 items-center justify-center p-2 ${
+                  isTouchDevice
+                    ? 'pb-[calc(10.5rem+env(safe-area-inset-bottom))]'
+                    : ''
+                }`
               : undefined
           }
         >
           <div
             ref={containerRef}
-            className={`overflow-hidden bg-transparent leading-none outline-none [&_canvas]:block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--accent)] ${
-              gameFullscreen
-                ? 'aspect-[256/240] w-[min(100%,min(100vw,calc((100dvh-4rem)*256/240)))] max-w-full shrink-0'
+            className={`touch-manipulation overflow-hidden bg-transparent leading-none outline-none [&_canvas]:block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--accent)] ${
+              isFullscreen
+                ? `aspect-[256/240] max-w-full shrink-0 ${
+                    isTouchDevice
+                      ? 'w-[min(100%,min(100vw,calc((100dvh-11rem)*256/240)))]'
+                      : 'w-[min(100%,min(100vw,calc((100dvh-1rem)*256/240)))]'
+                  }`
                 : 'aspect-[256/240] w-full'
             }`}
             tabIndex={0}
             aria-label={`${rom.title} 游戏画面`}
+            onPointerUp={handleCanvasPointerUp}
           />
         </div>
 
         <div
-          className="z-[2] flex w-full shrink-0 items-center justify-center gap-2 border-t-2 border-[var(--accent-border)] bg-[#120d0b] px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+          className={`z-[2] w-full shrink-0 items-center justify-center gap-2 border-t-2 border-[var(--accent-border)] bg-[#120d0b] px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] ${
+            isFullscreen || isTouchDevice ? 'hidden' : 'flex'
+          }`}
           role="toolbar"
           aria-label="游戏工具"
         >
@@ -675,12 +724,10 @@ export default function GamePage() {
           </button>
           <button
             type="button"
-            className={`size-9 shrink-0 items-center justify-center  border border-transparent text-[#e3ad4b] transition-colors hover:border-[var(--accent-border)] hover:bg-white/10 hover:text-[#ffd27a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
-              isTouchDevice ? 'hidden' : 'inline-flex'
-            }`}
-            aria-label={gameFullscreen ? '退出全屏' : '全屏'}
-            aria-pressed={gameFullscreen}
-            title={gameFullscreen ? '退出全屏' : '全屏'}
+            className="inline-flex size-9 shrink-0 items-center justify-center  border border-transparent text-[#e3ad4b] transition-colors hover:border-[var(--accent-border)] hover:bg-white/10 hover:text-[#ffd27a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            aria-label={isFullscreen ? '退出全屏' : '全屏'}
+            aria-pressed={isFullscreen}
+            title={isFullscreen ? '退出全屏' : '全屏'}
             onClick={toggleGameFullscreen}
           >
             {gameFullscreen ? (
@@ -698,7 +745,7 @@ export default function GamePage() {
         </div>
 
         <div
-          className={`pointer-events-none fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-[40] px-2 ${
+          className={`pointer-events-none fixed inset-x-0 bottom-[max(0.5rem,env(safe-area-inset-bottom))] z-[40] px-2 ${
             isTouchDevice ? 'block' : 'hidden'
           }`}
         >
