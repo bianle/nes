@@ -214,6 +214,21 @@
   animation: pixel-bob 1.8s steps(2, end) infinite;
 }
 
+@keyframes cartridge-insert {
+  0%,
+  100% {
+    transform: translateY(-4px);
+  }
+  40%,
+  70% {
+    transform: translateY(0);
+  }
+}
+
+.cartridge-insert {
+  animation: cartridge-insert 1.4s steps(4, end) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

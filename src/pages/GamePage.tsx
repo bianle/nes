@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Check,
   Keyboard,
-  Loader2,
   Maximize,
   RotateCcw,
   X,
@@ -20,7 +19,7 @@ import {
 } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import type { Browser } from 'jsnes'
-import { PixelStar } from '../components/PixelArt'
+import { PixelCartridgeLoader, PixelStar } from '../components/PixelArt'
 import { RomCoverThumb } from '../components/RomCoverThumb'
 import { getRomById, roms } from '../data/roms'
 import {
@@ -453,13 +452,49 @@ export default function GamePage() {
             return
           }
           try {
-            browser?.loadROM(data)
-            requestAnimationFrame(() => {
-              requestAnimationFrame(() => {
+            if (!browser) throw new Error('模拟器未初始化')
+            // 不直接调用 browser.loadROM（它会立刻 start），
+            // 先在载入 ROM 后、启动渲染前关闭 TV 安全区裁剪，避免首帧出现黑边闪动
+            browser.nes.loadROM(data)
+            const nesInternal = browser.nes as unknown as {
+              ppu?: { clipToTvSize?: boolean }
+            }
+            if (nesInternal.ppu) nesInternal.ppu.clipToTvSize = false
+            browser.start()
+            const canvas = container.querySelector('canvas')
+            // 取四角与中心：PPU 安全区裁剪/启动阶段边缘会被涂黑，
+            // 必须等整幅画面（含四角）都稳定出图后再撤占位层
+            const samplePoints: [number, number][] = [
+              [4, 4],
+              [252, 4],
+              [4, 236],
+              [252, 236],
+              [128, 120],
+            ]
+            const startedAt = performance.now()
+            let stableFrames = 0
+            const revealWhenStable = () => {
+              if (cancelled) return
+              let drawn = false
+              const ctx = canvas?.getContext('2d')
+              if (canvas && ctx) {
+                drawn = samplePoints.every(([x, y]) => {
+                  const d = ctx.getImageData(x, y, 1, 1).data
+                  return d[0] + d[1] + d[2] > 0
+                })
+              }
+              stableFrames = drawn ? stableFrames + 1 : 0
+              if (
+                stableFrames >= 12 ||
+                performance.now() - startedAt > 2500
+              ) {
                 fitToContainer()
-              })
-            })
-            setLoading(false)
+                setLoading(false)
+                return
+              }
+              requestAnimationFrame(revealWhenStable)
+            }
+            requestAnimationFrame(revealWhenStable)
           } catch (e) {
             setError(String(e))
             setLoading(false)
@@ -665,19 +700,15 @@ export default function GamePage() {
       >
         {loading && !error && (
           <div
-            className="pointer-events-none absolute inset-0 z-[3] m-0 flex items-center justify-center bg-[rgba(8,8,12,0.72)] text-gray-200 backdrop-blur-md"
+            className="pointer-events-none absolute inset-0 z-[3] m-0 flex items-center justify-center bg-[#120d0b] text-gray-200"
             role="status"
             aria-live="polite"
             aria-busy="true"
           >
-            <div className="flex flex-col items-center gap-3.5">
-              <Loader2
-                className="size-9 animate-spin text-[var(--accent)] motion-reduce:animate-none"
-                strokeWidth={2}
-                aria-hidden
-              />
-              <span className="text-xs tracking-[0.02em] text-gray-300">
-                正在加载 ROM…
+            <div className="flex flex-col items-center gap-3">
+              <PixelCartridgeLoader className="h-32 w-32" />
+              <span className="pixel-ui text-xs tracking-[0.12em] text-[#e3ad4b]">
+                正在读取卡带…
               </span>
             </div>
           </div>
@@ -715,6 +746,8 @@ export default function GamePage() {
           <div
             ref={containerRef}
             className={`touch-manipulation overflow-hidden bg-transparent leading-none outline-none [&_canvas]:block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--accent)] ${
+              loading || error ? 'invisible' : ''
+            } ${
               isFullscreen
                 ? `aspect-[256/240] max-w-full shrink-0 ${
                     isTouchDevice
