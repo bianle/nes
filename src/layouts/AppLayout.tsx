@@ -122,7 +122,14 @@ export default function AppLayout() {
           <footer className="hidden shrink-0 bg-[var(--bg)] py-5 text-center text-xs text-[var(--text-muted)] sm:block">
             <div className="mx-auto max-w-[min(1200px,100%)] px-4 sm:px-5">
               <p className="m-0 leading-relaxed">
-                小霸王其乐无穷 · 浏览器内模拟 · 仅供学习交流
+                <a
+                  href="https://bianle.me"
+                  target="_blank"
+                  rel="noopener"
+                  className="transition-colors hover:text-[var(--text)]"
+                >
+                  bianle.me
+                </a>
               </p>
             </div>
           </footer>
