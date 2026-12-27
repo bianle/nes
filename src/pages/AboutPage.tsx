@@ -2,7 +2,7 @@ export default function AboutPage() {
   return (
     <div className="flex flex-1 flex-col px-5 pb-12 pt-5 text-left">
       <article className="mx-auto w-full max-w-[min(40rem,100%)]">
-        <h1 className="mb-6 mt-0 text-2xl font-medium tracking-tight text-[var(--text-h)] max-lg:text-xl">
+        <h1 className="mb-6 mt-0 text-2xl font-medium tracking-tight text-[var(--text-h)]">
           关于本站
         </h1>
         <div className="space-y-4 text-[var(--text)] leading-relaxed">
@@ -12,7 +12,7 @@ export default function AboutPage() {
           <p className="m-0">
             若这些像素和音乐曾是你某段日子的背景音，这里便是一扇随时能推开的门；若你是第一次来，也不妨随便试一盘，看看会不会勾起一点熟悉的心跳。
           </p>
-          <p className="m-0 text-sm text-[var(--text-muted)]">
+          <p className="m-0 text-xs text-[var(--text-muted)]">
             本站仅供学习与交流；ROM 与商标权利归原作者及发行方所有。
           </p>
         </div>

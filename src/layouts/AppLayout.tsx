@@ -7,7 +7,7 @@ import RetroSoundToggle from '../components/RetroSoundToggle'
 import { useGlobalSearch } from '../context/GlobalSearchContext'
 
 function navLinkClassName({ isActive }: { isActive: boolean }) {
-  return `pixel-ui inline-flex h-6 items-center text-sm font-semibold leading-none no-underline transition-colors focus-visible: focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+  return `pixel-ui inline-flex h-6 items-center text-xs font-semibold leading-none no-underline transition-colors focus-visible: focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
     isActive
       ? 'text-[var(--accent)] underline decoration-2 underline-offset-[6px] decoration-[var(--gold)]'
       : 'text-[var(--text-muted)] hover:text-[var(--accent)]'
@@ -27,12 +27,12 @@ export default function AppLayout() {
             <div className="mx-auto flex h-12 max-w-[min(1200px,100%)] items-center gap-4 px-4 sm:px-5">
               <Link
                 to="/"
-                className="group inline-flex min-w-0 shrink items-center gap-2 text-lg font-semibold tracking-tight text-[var(--text-h)] no-underline transition-opacity hover:opacity-90 focus-visible: focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                className="group inline-flex min-w-0 shrink items-center gap-2 font-semibold tracking-tight text-[var(--text-h)] no-underline transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
                 <span className="inline-flex size-8 shrink-0 items-center justify-center  border-2 border-[var(--accent)] bg-[var(--surface)] shadow-[2px_2px_0_var(--gold)] transition-transform group-hover:-translate-y-0.5">
                   <PixelPadIcon className="h-4 w-6" />
                 </span>
-                <span className="pixel-text truncate text-[15px] text-[var(--text-h)]">
+                <span className="pixel-text truncate text-2xl leading-none text-[var(--text-h)]">
                   小霸王其乐无穷
                 </span>
               </Link>

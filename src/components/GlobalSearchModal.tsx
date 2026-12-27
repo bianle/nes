@@ -101,7 +101,7 @@ export function GlobalSearchModal() {
             placeholder="搜索游戏名…"
             autoComplete="off"
             aria-label="搜索游戏名"
-            className="w-full border-0 border-b border-[var(--border)] bg-transparent px-0.5 py-2.5 text-base text-[var(--text-h)] outline-none ring-0 placeholder:text-[var(--text-muted)] focus:border-[var(--accent-border)] focus:ring-0 [color-scheme:inherit]"
+            className="w-full border-0 border-b border-[var(--border)] bg-transparent px-0.5 py-2.5 text-2xl text-[var(--text-h)] outline-none ring-0 placeholder:text-[var(--text-muted)] focus:border-[var(--accent-border)] focus:ring-0 [color-scheme:inherit]"
           />
         </div>
 
@@ -126,7 +126,7 @@ export function GlobalSearchModal() {
         <SimpleBar className="search-modal-simplebar max-h-[min(50vh,360px)] border-t border-[var(--border)]">
           <div className="px-2 py-2 sm:px-3">
             {filteredRoms.length === 0 ? (
-              <p className="px-2 py-6 text-center text-sm text-[var(--text-muted)]">
+              <p className="px-2 py-6 text-center text-xs text-[var(--text-muted)]">
                 没有匹配的游戏
               </p>
             ) : (
@@ -142,7 +142,7 @@ export function GlobalSearchModal() {
                         cover={rom.cover}
                         className="aspect-[3/4] w-11 shrink-0 overflow-hidden  bg-[#0d0e12]"
                       />
-                      <span className="min-w-0 flex-1 text-sm font-medium leading-snug text-[var(--text-h)]">
+                      <span className="min-w-0 flex-1 text-xs font-medium leading-snug text-[var(--text-h)]">
                         {rom.title}
                       </span>
                     </button>

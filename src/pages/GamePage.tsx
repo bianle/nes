@@ -96,19 +96,19 @@ function PlayerPadDiagram({
         <div className="grid h-full w-full grid-cols-3 grid-rows-3 gap-1 [grid-template-columns:repeat(3,2.25rem)] [grid-template-rows:repeat(3,2.25rem)]">
           {padKeyButton(
             'up',
-            'col-start-2 row-start-1 flex items-center justify-center  border border-[var(--border)] bg-[var(--surface-2)] px-0 text-center text-[7px] font-semibold leading-none tracking-tighter text-[var(--text-h)] sm:text-[8px]',
+            'col-start-2 row-start-1 flex items-center justify-center  border border-[var(--border)] bg-[var(--surface-2)] px-0 text-center text-xs font-semibold leading-none tracking-tighter text-[var(--text-h)] ',
           )}
           {padKeyButton(
             'left',
-            'col-start-1 row-start-2 flex items-center justify-center  border border-[var(--border)] bg-[var(--surface-2)] px-0 text-center text-[7px] font-semibold leading-none tracking-tighter text-[var(--text-h)] sm:text-[8px]',
+            'col-start-1 row-start-2 flex items-center justify-center  border border-[var(--border)] bg-[var(--surface-2)] px-0 text-center text-xs font-semibold leading-none tracking-tighter text-[var(--text-h)] ',
           )}
           {padKeyButton(
             'right',
-            'col-start-3 row-start-2 flex items-center justify-center  border border-[var(--border)] bg-[var(--surface-2)] px-0 text-center text-[7px] font-semibold leading-none tracking-tighter text-[var(--text-h)] sm:text-[8px]',
+            'col-start-3 row-start-2 flex items-center justify-center  border border-[var(--border)] bg-[var(--surface-2)] px-0 text-center text-xs font-semibold leading-none tracking-tighter text-[var(--text-h)] ',
           )}
           {padKeyButton(
             'down',
-            'col-start-2 row-start-3 flex items-center justify-center  border border-[var(--border)] bg-[var(--surface-2)] px-0 text-center text-[7px] font-semibold leading-none tracking-tighter text-[var(--text-h)] sm:text-[8px]',
+            'col-start-2 row-start-3 flex items-center justify-center  border border-[var(--border)] bg-[var(--surface-2)] px-0 text-center text-xs font-semibold leading-none tracking-tighter text-[var(--text-h)] ',
           )}
         </div>
       </div>
@@ -126,15 +126,15 @@ function PlayerPadDiagram({
         >
           {listen('select') ? (
             <span
-              className="max-w-full min-h-[1em] text-center text-[9px] font-bold leading-tight tracking-tight sm:text-[10px]"
+              className="max-w-full min-h-[1em] text-center text-xs font-bold leading-tight tracking-tight "
               aria-hidden
             />
           ) : (
-            <span className="max-w-full text-center text-[9px] font-bold leading-tight tracking-tight text-[var(--text-h)] sm:text-[10px]">
+            <span className="max-w-full text-center text-xs font-bold leading-tight tracking-tight text-[var(--text-h)] ">
               {keyCodeToLabel(b.select)}
             </span>
           )}
-          <span className="text-[10px] leading-tight text-[var(--text-muted)]">
+          <span className="text-xs leading-tight text-[var(--text-muted)]">
             Select
           </span>
         </button>
@@ -151,15 +151,15 @@ function PlayerPadDiagram({
         >
           {listen('start') ? (
             <span
-              className="max-w-full min-h-[1em] text-center text-[9px] font-bold leading-tight tracking-tight sm:text-[10px]"
+              className="max-w-full min-h-[1em] text-center text-xs font-bold leading-tight tracking-tight "
               aria-hidden
             />
           ) : (
-            <span className="max-w-full text-center text-[9px] font-bold leading-tight tracking-tight text-[var(--text-h)] sm:text-[10px]">
+            <span className="max-w-full text-center text-xs font-bold leading-tight tracking-tight text-[var(--text-h)] ">
               {keyCodeToLabel(b.start)}
             </span>
           )}
-          <span className="text-[10px] leading-tight text-[var(--text-muted)]">
+          <span className="text-xs leading-tight text-[var(--text-muted)]">
             Start
           </span>
         </button>
@@ -180,15 +180,15 @@ function PlayerPadDiagram({
             >
               {listen('a') ? (
                 <span
-                  className="max-w-full min-h-[1em] text-center text-[9px] font-bold leading-tight tracking-tight sm:text-[10px]"
+                  className="max-w-full min-h-[1em] text-center text-xs font-bold leading-tight tracking-tight "
                   aria-hidden
                 />
               ) : (
-                <span className="max-w-full text-center text-[9px] font-bold leading-tight tracking-tight text-[var(--text-h)] sm:text-[10px]">
+                <span className="max-w-full text-center text-xs font-bold leading-tight tracking-tight text-[var(--text-h)] ">
                   {keyCodeToLabel(b.a)}
                 </span>
               )}
-              <span className="text-[10px] leading-tight text-[var(--text-muted)]">
+              <span className="text-xs leading-tight text-[var(--text-muted)]">
                 A
               </span>
             </button>
@@ -205,15 +205,15 @@ function PlayerPadDiagram({
             >
               {listen('b') ? (
                 <span
-                  className="max-w-full min-h-[1em] text-center text-[9px] font-bold leading-tight tracking-tight sm:text-[10px]"
+                  className="max-w-full min-h-[1em] text-center text-xs font-bold leading-tight tracking-tight "
                   aria-hidden
                 />
               ) : (
-                <span className="max-w-full text-center text-[9px] font-bold leading-tight tracking-tight text-[var(--text-h)] sm:text-[10px]">
+                <span className="max-w-full text-center text-xs font-bold leading-tight tracking-tight text-[var(--text-h)] ">
                   {keyCodeToLabel(b.b)}
                 </span>
               )}
-              <span className="text-[10px] leading-tight text-[var(--text-muted)]">
+              <span className="text-xs leading-tight text-[var(--text-muted)]">
                 B
               </span>
             </button>
@@ -233,15 +233,15 @@ function PlayerPadDiagram({
             >
               {listen('b') ? (
                 <span
-                  className="max-w-full min-h-[1em] text-center text-[9px] font-bold leading-tight tracking-tight sm:text-[10px]"
+                  className="max-w-full min-h-[1em] text-center text-xs font-bold leading-tight tracking-tight "
                   aria-hidden
                 />
               ) : (
-                <span className="max-w-full text-center text-[9px] font-bold leading-tight tracking-tight text-[var(--text-h)] sm:text-[10px]">
+                <span className="max-w-full text-center text-xs font-bold leading-tight tracking-tight text-[var(--text-h)] ">
                   {keyCodeToLabel(b.b)}
                 </span>
               )}
-              <span className="text-[10px] leading-tight text-[var(--text-muted)]">
+              <span className="text-xs leading-tight text-[var(--text-muted)]">
                 B
               </span>
             </button>
@@ -258,15 +258,15 @@ function PlayerPadDiagram({
             >
               {listen('a') ? (
                 <span
-                  className="max-w-full min-h-[1em] text-center text-[9px] font-bold leading-tight tracking-tight sm:text-[10px]"
+                  className="max-w-full min-h-[1em] text-center text-xs font-bold leading-tight tracking-tight "
                   aria-hidden
                 />
               ) : (
-                <span className="max-w-full text-center text-[9px] font-bold leading-tight tracking-tight text-[var(--text-h)] sm:text-[10px]">
+                <span className="max-w-full text-center text-xs font-bold leading-tight tracking-tight text-[var(--text-h)] ">
                   {keyCodeToLabel(b.a)}
                 </span>
               )}
-              <span className="text-[10px] leading-tight text-[var(--text-muted)]">
+              <span className="text-xs leading-tight text-[var(--text-muted)]">
                 A
               </span>
             </button>
@@ -603,7 +603,7 @@ export default function GamePage() {
                 strokeWidth={2}
                 aria-hidden
               />
-              <span className="text-sm tracking-[0.02em] text-gray-300">
+              <span className="text-xs tracking-[0.02em] text-gray-300">
                 正在加载 ROM…
               </span>
             </div>
@@ -615,7 +615,7 @@ export default function GamePage() {
             role="alert"
           >
             <p>{error}</p>
-            <p className="text-sm text-[var(--text)]">
+            <p className="text-xs text-[var(--text)]">
               请确认 <code>src/data/roms.ts</code> 里该游戏的 <code>romUrl</code>{' '}
               正确。若使用本地文件，请放到 <code>public/roms</code>
               ；若使用网络地址，需对方服务器允许跨域（CORS），否则浏览器无法读取。
@@ -706,7 +706,7 @@ export default function GamePage() {
             <div className="grid h-[7.5rem] w-[7.5rem] grid-cols-3 grid-rows-3 gap-1 justify-self-start">
               <button
                 type="button"
-                className={`col-start-2 row-start-1 arcade-key  border-2 text-sm font-bold leading-none transition-all touch-none select-none ${
+                className={`col-start-2 row-start-1 arcade-key  border-2 text-xs font-bold leading-none transition-all touch-none select-none ${
                   pressedVirtualActions.has('up')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -718,7 +718,7 @@ export default function GamePage() {
               </button>
               <button
                 type="button"
-                className={`col-start-1 row-start-2 arcade-key  border-2 text-sm font-bold leading-none transition-all touch-none select-none ${
+                className={`col-start-1 row-start-2 arcade-key  border-2 text-xs font-bold leading-none transition-all touch-none select-none ${
                   pressedVirtualActions.has('left')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -730,7 +730,7 @@ export default function GamePage() {
               </button>
               <button
                 type="button"
-                className={`col-start-3 row-start-2 arcade-key  border-2 text-sm font-bold leading-none transition-all touch-none select-none ${
+                className={`col-start-3 row-start-2 arcade-key  border-2 text-xs font-bold leading-none transition-all touch-none select-none ${
                   pressedVirtualActions.has('right')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -742,7 +742,7 @@ export default function GamePage() {
               </button>
               <button
                 type="button"
-                className={`col-start-2 row-start-3 arcade-key  border-2 text-sm font-bold leading-none transition-all touch-none select-none ${
+                className={`col-start-2 row-start-3 arcade-key  border-2 text-xs font-bold leading-none transition-all touch-none select-none ${
                   pressedVirtualActions.has('down')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -756,7 +756,7 @@ export default function GamePage() {
             <div className="mb-2 flex flex-col items-center justify-center gap-2">
               <button
                 type="button"
-                className={`arcade-key min-w-[4.5rem] border-2 px-2 py-1.5 text-[10px] font-bold uppercase tracking-wider leading-none transition-all touch-none select-none ${
+                className={`arcade-key min-w-[4.5rem] border-2 px-2 py-1.5 text-xs font-bold uppercase tracking-wider leading-none transition-all touch-none select-none ${
                   pressedVirtualActions.has('select')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -768,7 +768,7 @@ export default function GamePage() {
               </button>
               <button
                 type="button"
-                className={`arcade-key min-w-[4.5rem] border-2 px-2 py-1.5 text-[10px] font-bold uppercase tracking-wider leading-none transition-all touch-none select-none ${
+                className={`arcade-key min-w-[4.5rem] border-2 px-2 py-1.5 text-xs font-bold uppercase tracking-wider leading-none transition-all touch-none select-none ${
                   pressedVirtualActions.has('start')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -783,7 +783,7 @@ export default function GamePage() {
               <div className="flex items-center gap-2">
               <button
                 type="button"
-                className={`pixel-ui arcade-key size-14 rounded-full border-2 text-lg transition-all touch-none select-none ${
+                className={`pixel-ui arcade-key size-14 rounded-full border-2 text-2xl transition-all touch-none select-none ${
                   pressedVirtualActions.has('b')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -795,7 +795,7 @@ export default function GamePage() {
               </button>
               <button
                 type="button"
-                className={`pixel-ui arcade-key size-14 rounded-full border-2 text-lg transition-all touch-none select-none ${
+                className={`pixel-ui arcade-key size-14 rounded-full border-2 text-2xl transition-all touch-none select-none ${
                   pressedVirtualActions.has('a')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -833,7 +833,7 @@ export default function GamePage() {
             <div className="flex items-start justify-between gap-3">
               <h2
                 id={keysHelpTitleId}
-                className="m-0 text-base font-semibold text-[var(--text-h)]"
+                className="m-0 text-2xl font-semibold text-[var(--text-h)]"
               >
                 自定义按键
               </h2>
@@ -859,7 +859,7 @@ export default function GamePage() {
                   aria-selected={keysHelpTab === '1p'}
                   aria-controls="keys-help-panel-1p"
                   tabIndex={keysHelpTab === '1p' ? 0 : -1}
-                  className={`min-w-[5.5rem]  px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                  className={`min-w-[5.5rem]  px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                     keysHelpTab === '1p'
                       ? 'bg-[var(--bg)] text-[var(--text-h)] shadow-sm'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-h)]'
@@ -884,7 +884,7 @@ export default function GamePage() {
                   aria-selected={keysHelpTab === '2p'}
                   aria-controls="keys-help-panel-2p"
                   tabIndex={keysHelpTab === '2p' ? 0 : -1}
-                  className={`min-w-[5.5rem]  px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                  className={`min-w-[5.5rem]  px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                     keysHelpTab === '2p'
                       ? 'bg-[var(--bg)] text-[var(--text-h)] shadow-sm'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-h)]'
@@ -955,7 +955,7 @@ export default function GamePage() {
               </span>
               <button
                 type="button"
-                className={`inline-flex items-center gap-1.5  border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                className={`inline-flex items-center gap-1.5  border px-3 py-2 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                   resetBindingsAck
                     ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
                     : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-h)] hover:bg-[var(--bg)]'

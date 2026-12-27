@@ -14,7 +14,7 @@ export default function RomList() {
             <p className="pixel-ui m-0 text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
               FAMICOM · 8-BIT ARCADE
             </p>
-            <h1 className="pixel-text m-0 mt-2 text-left text-2xl leading-none tracking-[0.04em] text-[var(--text-h)] max-lg:text-xl">
+            <h1 className="pixel-text m-0 mt-2 text-left text-4xl leading-tight tracking-[0.04em] text-[var(--text-h)] max-lg:text-2xl">
               插上卡带，重开一局
             </h1>
             <p className="pixel-ui m-0 mt-2.5 text-xs leading-relaxed text-[var(--text-muted)]">
@@ -42,7 +42,7 @@ export default function RomList() {
                   imgClassName="block h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
                 />
                 <span className="pointer-events-none absolute inset-0 flex items-end justify-end p-1.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-                  <span className="pixel-ui  bg-[var(--accent)] px-1.5 py-0.5 text-[10px] tracking-wider text-white shadow-[1px_1px_0_var(--gold)]">
+                  <span className="pixel-ui  bg-[var(--accent)] px-1.5 py-0.5 text-xs tracking-wider text-white shadow-[1px_1px_0_var(--gold)]">
                     PLAY
                   </span>
                 </span>
@@ -51,7 +51,7 @@ export default function RomList() {
                 <span className="pixel-ui text-xs leading-none tracking-[0.14em] text-[var(--gold)]">
                   NO.{String(index + 1).padStart(2, '0')}
                 </span>
-                <span className="pixel-ui line-clamp-2 text-[14px] leading-snug text-[var(--text-h)] sm:text-[15px]">
+                <span className="pixel-ui line-clamp-2 text-2xl leading-tight text-[var(--text-h)]">
                   {rom.title}
                 </span>
                 {rom.tags.length > 0 && (
@@ -59,7 +59,7 @@ export default function RomList() {
                     {rom.tags.map((tag, i) => (
                       <span
                         key={`${rom.id}-${tag}-${i}`}
-                        className="pixel-ui  border border-[var(--accent-border)] bg-[var(--surface)] px-1.5 py-0.5 text-[11px] leading-none text-[var(--accent)]"
+                        className="pixel-ui  border border-[var(--accent-border)] bg-[var(--surface)] px-1.5 py-0.5 text-xs leading-none text-[var(--accent)]"
                       >
                         {tag}
                       </span>
@@ -76,7 +76,7 @@ export default function RomList() {
       </ul>
 
       {roms.length === 0 && (
-        <p className="mx-auto mt-6 w-full max-w-[min(1200px,100%)] text-center text-sm text-[var(--text-muted)]">
+        <p className="mx-auto mt-6 w-full max-w-[min(1200px,100%)] text-center text-xs text-[var(--text-muted)]">
           暂无游戏。
         </p>
       )}
