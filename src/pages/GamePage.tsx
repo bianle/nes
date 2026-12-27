@@ -764,7 +764,7 @@ export default function GamePage() {
         )}
         {error && (
           <div
-            className="mb-4 space-y-2  bg-red-600/12 px-[18px] py-4 text-[var(--text-h)]"
+            className="mb-4 flex flex-col items-start gap-2 bg-red-600/12 px-[18px] py-4 text-[var(--text-h)]"
             role="alert"
           >
             <p>{error}</p>
