@@ -20,7 +20,7 @@ export function RomCoverThumb({ cover, className, imgClassName }: Props) {
     <div className={className}>
       {showPlaceholder ? (
         <div
-          className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#1a1b22] to-[#0d0e12]"
+          className="flex h-full w-full items-center justify-center bg-[#12131a]"
           role="img"
           aria-label="暂无封面"
         >
