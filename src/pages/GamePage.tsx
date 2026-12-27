@@ -98,26 +98,26 @@ function PlayerPadDiagram({
         <div className="grid h-full w-full grid-cols-3 grid-rows-3 gap-1 [grid-template-columns:repeat(3,2.25rem)] [grid-template-rows:repeat(3,2.25rem)]">
           {padKeyButton(
             'up',
-            'col-start-2 row-start-1 flex items-center justify-center  border border-[var(--border)] bg-[var(--surface-2)] px-0 text-center text-xs font-semibold leading-none tracking-tighter text-[var(--text-h)] ',
+            'col-start-2 row-start-1 arcade-key flex items-center justify-center border-2 border-[var(--accent-border)] bg-[var(--surface)] px-0 text-center text-xs font-semibold leading-none tracking-tighter text-[var(--text-h)]',
           )}
           {padKeyButton(
             'left',
-            'col-start-1 row-start-2 flex items-center justify-center  border border-[var(--border)] bg-[var(--surface-2)] px-0 text-center text-xs font-semibold leading-none tracking-tighter text-[var(--text-h)] ',
+            'col-start-1 row-start-2 arcade-key flex items-center justify-center border-2 border-[var(--accent-border)] bg-[var(--surface)] px-0 text-center text-xs font-semibold leading-none tracking-tighter text-[var(--text-h)]',
           )}
           {padKeyButton(
             'right',
-            'col-start-3 row-start-2 flex items-center justify-center  border border-[var(--border)] bg-[var(--surface-2)] px-0 text-center text-xs font-semibold leading-none tracking-tighter text-[var(--text-h)] ',
+            'col-start-3 row-start-2 arcade-key flex items-center justify-center border-2 border-[var(--accent-border)] bg-[var(--surface)] px-0 text-center text-xs font-semibold leading-none tracking-tighter text-[var(--text-h)]',
           )}
           {padKeyButton(
             'down',
-            'col-start-2 row-start-3 flex items-center justify-center  border border-[var(--border)] bg-[var(--surface-2)] px-0 text-center text-xs font-semibold leading-none tracking-tighter text-[var(--text-h)] ',
+            'col-start-2 row-start-3 arcade-key flex items-center justify-center border-2 border-[var(--accent-border)] bg-[var(--surface)] px-0 text-center text-xs font-semibold leading-none tracking-tighter text-[var(--text-h)]',
           )}
         </div>
       </div>
       <div className="flex shrink-0 items-end gap-2 sm:gap-3">
         <button
           type="button"
-          className={`flex h-11 min-w-[4.25rem] max-w-[5rem] cursor-pointer flex-col items-center justify-center  border border-[var(--border)] bg-[var(--surface-2)] px-1 py-1 transition-shadow hover:bg-[var(--bg)] focus-visible:outline-none ${listen('select') ? listeningClass : ''}`}
+          className={`arcade-key flex h-11 min-w-[4.25rem] max-w-[5rem] cursor-pointer flex-col items-center justify-center border-2 border-[var(--accent-border)] bg-[var(--surface)] px-1 py-1 transition-all hover:bg-[var(--bg)] focus-visible:outline-none ${listen('select') ? listeningClass : ''}`}
           aria-pressed={listen('select')}
           aria-label={
             listen('select')
@@ -142,7 +142,7 @@ function PlayerPadDiagram({
         </button>
         <button
           type="button"
-          className={`flex h-11 min-w-[4.25rem] max-w-[5rem] cursor-pointer flex-col items-center justify-center  border border-[var(--border)] bg-[var(--surface-2)] px-1 py-1 transition-shadow hover:bg-[var(--bg)] focus-visible:outline-none ${listen('start') ? listeningClass : ''}`}
+          className={`arcade-key flex h-11 min-w-[4.25rem] max-w-[5rem] cursor-pointer flex-col items-center justify-center border-2 border-[var(--accent-border)] bg-[var(--surface)] px-1 py-1 transition-all hover:bg-[var(--bg)] focus-visible:outline-none ${listen('start') ? listeningClass : ''}`}
           aria-pressed={listen('start')}
           aria-label={
             listen('start')
@@ -274,6 +274,58 @@ function PlayerPadDiagram({
             </button>
           </>
         )}
+      </div>
+    </div>
+  )
+}
+
+function PlayerPadPreview({
+  label,
+  b,
+}: {
+  label: string
+  b: StructuredBindings['p1']
+}) {
+  const keyBox =
+    'keycap-static flex items-center justify-center border border-[var(--border)] bg-[var(--surface-2)] px-0.5 text-xs leading-none tracking-tight text-[var(--text-h)]'
+  return (
+    <div
+      className="pointer-events-none flex select-none items-center gap-2.5"
+      role="img"
+      aria-label={`${label} 键位：上 ${keyCodeToLabel(b.up)}，下 ${keyCodeToLabel(b.down)}，左 ${keyCodeToLabel(b.left)}，右 ${keyCodeToLabel(b.right)}，A ${keyCodeToLabel(b.a)}，B ${keyCodeToLabel(b.b)}，Select ${keyCodeToLabel(b.select)}，Start ${keyCodeToLabel(b.start)}`}
+    >
+      <span className="pixel-ui w-5 shrink-0 text-xs tracking-[0.12em] text-[var(--gold)]">
+        {label}
+      </span>
+      <div className="grid h-[5.25rem] w-[5.25rem] shrink-0 grid-cols-3 grid-rows-3 gap-0.5">
+        <span className={`${keyBox} col-start-2 row-start-1`}>
+          {keyCodeToLabel(b.up)}
+        </span>
+        <span className={`${keyBox} col-start-1 row-start-2`}>
+          {keyCodeToLabel(b.left)}
+        </span>
+        <span className={`${keyBox} col-start-3 row-start-2`}>
+          {keyCodeToLabel(b.right)}
+        </span>
+        <span className={`${keyBox} col-start-2 row-start-3`}>
+          {keyCodeToLabel(b.down)}
+        </span>
+      </div>
+      <div className="flex shrink-0 items-center gap-1">
+        <span className={`${keyBox} h-6 w-10`}>
+          {keyCodeToLabel(b.select)}
+        </span>
+        <span className={`${keyBox} h-6 w-10`}>
+          {keyCodeToLabel(b.start)}
+        </span>
+      </div>
+      <div className="flex shrink-0 items-center gap-1.5">
+        <span className="keycap-static flex size-9 items-center justify-center rounded-full border-2 border-[var(--accent-border)] bg-[var(--accent-soft)] text-xs text-[var(--accent)]">
+          {keyCodeToLabel(b.b)}
+        </span>
+        <span className="keycap-static flex size-9 items-center justify-center rounded-full border-2 border-[var(--accent-border)] bg-[var(--accent-soft)] text-xs text-[var(--accent)]">
+          {keyCodeToLabel(b.a)}
+        </span>
       </div>
     </div>
   )
@@ -667,9 +719,6 @@ export default function GamePage() {
         r.tags.some((tag) => rom.tags.includes(tag)),
     )
     .slice(0, 4)
-  const keyHintClass =
-    'inline-flex min-w-5 items-center justify-center border border-[var(--border)] bg-[var(--surface-2)] px-1 py-0.5 text-xs leading-none text-[var(--text-h)]'
-
   return (
     <div className="flex min-h-full flex-col px-4 pb-12 pt-5 text-left sm:px-5">
       <div className="mx-auto mb-4 flex w-full max-w-[min(1200px,100%)] items-center justify-between gap-3">
@@ -934,41 +983,10 @@ export default function GamePage() {
                 自定义
               </button>
             </div>
-            <dl className="m-0 mt-3 grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 text-xs">
-              <dt className="m-0 text-[var(--text-muted)]">移动</dt>
-              <dd className="m-0 flex flex-wrap items-center gap-1">
-                <span className={keyHintClass}>
-                  ↑{keyCodeToLabel(bindings.p1.up)}
-                </span>
-                <span className={keyHintClass}>
-                  ↓{keyCodeToLabel(bindings.p1.down)}
-                </span>
-                <span className={keyHintClass}>
-                  ←{keyCodeToLabel(bindings.p1.left)}
-                </span>
-                <span className={keyHintClass}>
-                  →{keyCodeToLabel(bindings.p1.right)}
-                </span>
-              </dd>
-              <dt className="m-0 text-[var(--text-muted)]">A / B</dt>
-              <dd className="m-0 flex items-center gap-1">
-                <span className={keyHintClass}>
-                  {keyCodeToLabel(bindings.p1.a)}
-                </span>
-                <span className={keyHintClass}>
-                  {keyCodeToLabel(bindings.p1.b)}
-                </span>
-              </dd>
-              <dt className="m-0 text-[var(--text-muted)]">Select / Start</dt>
-              <dd className="m-0 flex items-center gap-1">
-                <span className={keyHintClass}>
-                  {keyCodeToLabel(bindings.p1.select)}
-                </span>
-                <span className={keyHintClass}>
-                  {keyCodeToLabel(bindings.p1.start)}
-                </span>
-              </dd>
-            </dl>
+            <div className="mt-3 flex flex-col gap-4">
+              <PlayerPadPreview label="1P" b={bindings.p1} />
+              <PlayerPadPreview label="2P" b={bindings.p2} />
+            </div>
             <p className="m-0 mt-3 text-xs text-[var(--text-muted)]">
               双击画面切换全屏
             </p>
