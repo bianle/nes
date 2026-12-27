@@ -40,10 +40,10 @@ export default function AppLayout() {
                 <div className="flex min-w-0 items-center gap-5 sm:gap-7">
                   <button
                     type="button"
-                    className={`inline-flex h-6 min-h-6 shrink-0 items-center gap-1.5 px-2 text-xs leading-none text-[var(--text-muted)] transition-colors hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:gap-2 sm:px-2.5 ${
+                    className={`inline-flex h-6 min-h-6 shrink-0 items-center gap-1.5 border-2 px-2 text-xs leading-none shadow-[2px_2px_0_var(--gold)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:gap-2 sm:px-2.5 ${
                       isOpen
-                        ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                        : 'bg-[var(--surface-2)] hover:bg-[var(--accent-soft)]'
+                        ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                        : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-muted)] hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]'
                     }`}
                     aria-expanded={isOpen}
                     aria-haspopup="dialog"

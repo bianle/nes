@@ -32,10 +32,10 @@ export default function RetroSoundToggle({
       aria-label={label}
       title={label}
       onClick={() => setRetroSoundEnabled(!enabled)}
-      className={`pixel-ui inline-flex h-6 shrink-0 items-center gap-1.5 px-2.5 text-xs leading-none tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+      className={`pixel-ui inline-flex h-6 shrink-0 items-center gap-1.5 border-2 px-2.5 text-xs leading-none tracking-wider shadow-[2px_2px_0_var(--gold)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
         enabled
-          ? 'bg-[var(--accent-soft)] text-[var(--accent)] hover:bg-[var(--accent-bg)]'
-          : 'bg-[var(--surface-2)] text-[var(--text-muted)] hover:text-[var(--accent)]'
+          ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] hover:bg-[var(--accent-bg)]'
+          : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-muted)] hover:border-[var(--accent-border)] hover:text-[var(--accent)]'
       } ${className}`}
     >
       {enabled ? (

@@ -976,7 +976,7 @@ export default function GamePage() {
               </h2>
               <button
                 type="button"
-                className="pixel-ui inline-flex items-center gap-1.5 border-2 border-[var(--border)] bg-[var(--surface-2)] px-2 py-1 text-xs text-[var(--text-h)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                className="pixel-ui inline-flex items-center gap-1.5 border-2 border-[var(--border)] bg-[var(--surface-2)] px-2 py-1 text-xs text-[var(--text-h)] shadow-[2px_2px_0_var(--gold)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                 onClick={() => setKeysHelpOpen(true)}
               >
                 <Keyboard className="size-3.5 shrink-0" strokeWidth={2} aria-hidden />
@@ -1000,14 +1000,14 @@ export default function GamePage() {
           <div className="mt-3 flex items-center gap-2">
             <Link
               to={`/game/${prevRom.id}`}
-              className="pixel-ui inline-flex flex-1 items-center justify-center gap-1 border-2 border-[var(--border)] bg-[var(--surface-2)] px-2 py-1.5 text-xs text-[var(--text-h)] no-underline transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              className="pixel-ui inline-flex flex-1 items-center justify-center gap-1 border-2 border-[var(--border)] bg-[var(--surface-2)] px-2 py-1.5 text-xs text-[var(--text-h)] no-underline shadow-[2px_2px_0_var(--gold)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
               <ArrowLeft className="size-3 shrink-0" strokeWidth={2} aria-hidden />
               上一盘
             </Link>
             <Link
               to={`/game/${nextRom.id}`}
-              className="pixel-ui inline-flex flex-1 items-center justify-center gap-1 border-2 border-[var(--border)] bg-[var(--surface-2)] px-2 py-1.5 text-xs text-[var(--text-h)] no-underline transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              className="pixel-ui inline-flex flex-1 items-center justify-center gap-1 border-2 border-[var(--border)] bg-[var(--surface-2)] px-2 py-1.5 text-xs text-[var(--text-h)] no-underline shadow-[2px_2px_0_var(--gold)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
               下一盘
               <ArrowRight className="size-3 shrink-0" strokeWidth={2} aria-hidden />
