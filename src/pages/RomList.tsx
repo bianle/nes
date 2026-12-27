@@ -6,7 +6,7 @@ import { roms } from '../data/roms'
 export default function RomList() {
   return (
     <div className="flex flex-1 flex-col px-5 pb-12 pt-5 text-left">
-      <section className="pixel-grid relative mx-auto mb-5 w-full max-w-[min(1200px,100%)] overflow-hidden rounded-[var(--radius)] border-2 border-[var(--accent-border)] bg-[var(--surface)] px-5 py-5 shadow-[var(--shadow-sm)] sm:px-7">
+      <section className="pixel-grid relative mx-auto mb-5 w-full max-w-[min(1200px,100%)] overflow-hidden  border-2 border-[var(--accent-border)] bg-[var(--surface)] px-5 py-5 shadow-[var(--shadow-sm)] sm:px-7">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-[repeating-linear-gradient(90deg,var(--accent)_0_18px,var(--gold)_18px_36px)]" />
         <div className="relative flex items-center gap-5">
           <PixelMushroom className="pixel-float h-14 w-14 shrink-0 drop-shadow-[2px_2px_0_rgba(0,0,0,0.18)] sm:h-16 sm:w-16" />
@@ -32,17 +32,17 @@ export default function RomList() {
         {roms.map((rom, index) => (
           <li key={rom.id} className="min-h-0 min-w-0">
             <Link
-              className="retro-card group flex h-full min-h-[6.5rem] flex-row items-start gap-3 rounded-[var(--radius)] bg-[var(--surface-2)] p-3 pt-4 text-inherit no-underline hover:bg-[var(--accent-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--accent)] sm:gap-3.5 sm:p-3.5 sm:pt-4"
+              className="retro-card group flex h-full min-h-[6.5rem] flex-row items-start gap-3  bg-[var(--surface-2)] p-3 pt-4 text-inherit no-underline hover:bg-[var(--accent-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--accent)] sm:gap-3.5 sm:p-3.5 sm:pt-4"
               to={`/game/${rom.id}`}
             >
               <div className="relative shrink-0">
                 <RomCoverThumb
                   cover={rom.cover}
-                  className="aspect-[3/4] w-20 shrink-0 overflow-hidden rounded-[var(--radius-sm)] border-2 border-[var(--border)] bg-[#0d0e12] shadow-[2px_2px_0_var(--gold)] sm:w-24"
+                  className="aspect-[3/4] w-20 shrink-0 overflow-hidden  border-2 border-[var(--border)] bg-[#0d0e12] shadow-[2px_2px_0_var(--gold)] sm:w-24"
                   imgClassName="block h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
                 />
                 <span className="pointer-events-none absolute inset-0 flex items-end justify-end p-1.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-                  <span className="pixel-ui rounded-[3px] bg-[var(--accent)] px-1.5 py-0.5 text-[10px] tracking-wider text-white shadow-[1px_1px_0_var(--gold)]">
+                  <span className="pixel-ui  bg-[var(--accent)] px-1.5 py-0.5 text-[10px] tracking-wider text-white shadow-[1px_1px_0_var(--gold)]">
                     PLAY
                   </span>
                 </span>
@@ -59,7 +59,7 @@ export default function RomList() {
                     {rom.tags.map((tag, i) => (
                       <span
                         key={`${rom.id}-${tag}-${i}`}
-                        className="pixel-ui rounded-[3px] border border-[var(--accent-border)] bg-[var(--surface)] px-1.5 py-0.5 text-[11px] leading-none text-[var(--accent)]"
+                        className="pixel-ui  border border-[var(--accent-border)] bg-[var(--surface)] px-1.5 py-0.5 text-[11px] leading-none text-[var(--accent)]"
                       >
                         {tag}
                       </span>

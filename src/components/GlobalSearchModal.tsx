@@ -6,7 +6,7 @@ import { useGlobalSearch } from '../context/GlobalSearchContext'
 import { roms } from '../data/roms'
 
 const chipBase =
-  'rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]'
+  ' border px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]'
 const chipIdle =
   'border-[var(--border)] bg-transparent text-[var(--text-muted)] hover:border-[var(--accent-border)] hover:text-[var(--accent)]'
 const chipActive =
@@ -85,7 +85,7 @@ export function GlobalSearchModal() {
         role="dialog"
         aria-modal="true"
         aria-label="搜索游戏"
-        className="relative z-[1] flex w-full max-w-lg flex-col overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] text-left shadow-[0_16px_48px_rgba(0,0,0,0.22)]"
+        className="relative z-[1] flex w-full max-w-lg flex-col overflow-hidden  border border-[var(--border)] bg-[var(--bg)] text-left shadow-[0_16px_48px_rgba(0,0,0,0.22)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-4 pb-1 pt-4 sm:px-5 sm:pt-5">
@@ -135,12 +135,12 @@ export function GlobalSearchModal() {
                   <li key={rom.id} className="border-b border-[var(--border)] last:border-b-0">
                     <button
                       type="button"
-                      className="flex w-full items-center gap-3 rounded-[var(--radius-sm)] px-2 py-2.5 text-left transition-colors hover:bg-[var(--accent-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                      className="flex w-full items-center gap-3  px-2 py-2.5 text-left transition-colors hover:bg-[var(--accent-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                       onClick={() => goToGame(rom.id)}
                     >
                       <RomCoverThumb
                         cover={rom.cover}
-                        className="aspect-[3/4] w-11 shrink-0 overflow-hidden rounded-[6px] bg-[#0d0e12]"
+                        className="aspect-[3/4] w-11 shrink-0 overflow-hidden  bg-[#0d0e12]"
                       />
                       <span className="min-w-0 flex-1 text-sm font-medium leading-snug text-[var(--text-h)]">
                         {rom.title}

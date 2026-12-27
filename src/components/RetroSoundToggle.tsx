@@ -32,7 +32,7 @@ export default function RetroSoundToggle({
       aria-label={label}
       title={label}
       onClick={() => setRetroSoundEnabled(!enabled)}
-      className={`pixel-ui inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[10px] leading-none tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+      className={`pixel-ui inline-flex h-6 shrink-0 items-center gap-1.5 px-2.5 text-[10px] leading-none tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
         enabled
           ? 'bg-[var(--accent-soft)] text-[var(--accent)] hover:bg-[var(--accent-bg)]'
           : 'bg-[var(--surface-2)] text-[var(--text-muted)] hover:text-[var(--accent)]'

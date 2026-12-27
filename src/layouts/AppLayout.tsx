@@ -8,7 +8,7 @@ import ThemeToggle from '../components/ThemeToggle'
 import { useGlobalSearch } from '../context/GlobalSearchContext'
 
 function navLinkClassName({ isActive }: { isActive: boolean }) {
-  return `pixel-ui inline-flex h-6 items-center text-sm font-semibold leading-none no-underline transition-colors focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+  return `pixel-ui inline-flex h-6 items-center text-sm font-semibold leading-none no-underline transition-colors focus-visible: focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
     isActive
       ? 'text-[var(--accent)] underline decoration-2 underline-offset-[6px] decoration-[var(--gold)]'
       : 'text-[var(--text-muted)] hover:text-[var(--accent)]'
@@ -28,9 +28,9 @@ export default function AppLayout() {
             <div className="mx-auto flex h-12 max-w-[min(1200px,100%)] items-center gap-4 px-4 sm:px-5">
               <Link
                 to="/"
-                className="group inline-flex min-w-0 shrink items-center gap-2 text-lg font-semibold tracking-tight text-[var(--text-h)] no-underline transition-opacity hover:opacity-90 focus-visible:rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                className="group inline-flex min-w-0 shrink items-center gap-2 text-lg font-semibold tracking-tight text-[var(--text-h)] no-underline transition-opacity hover:opacity-90 focus-visible: focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
-                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-[6px] border-2 border-[var(--accent)] bg-[var(--surface)] shadow-[2px_2px_0_var(--gold)] transition-transform group-hover:-translate-y-0.5">
+                <span className="inline-flex size-8 shrink-0 items-center justify-center  border-2 border-[var(--accent)] bg-[var(--surface)] shadow-[2px_2px_0_var(--gold)] transition-transform group-hover:-translate-y-0.5">
                   <PixelPadIcon className="h-4 w-6" />
                 </span>
                 <span className="pixel-text truncate text-[15px] text-[var(--text-h)]">
@@ -41,7 +41,7 @@ export default function AppLayout() {
                 <div className="flex min-w-0 items-center gap-5 sm:gap-7">
                   <button
                     type="button"
-                    className={`inline-flex h-6 min-h-6 shrink-0 items-center gap-1.5 rounded-full px-2 text-xs leading-none text-[var(--text-muted)] transition-colors hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:gap-2 sm:px-2.5 ${
+                    className={`inline-flex h-6 min-h-6 shrink-0 items-center gap-1.5 px-2 text-xs leading-none text-[var(--text-muted)] transition-colors hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:gap-2 sm:px-2.5 ${
                       isOpen
                         ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
                         : 'bg-[var(--surface-2)] hover:bg-[var(--accent-soft)]'
@@ -76,7 +76,7 @@ export default function AppLayout() {
                   </div>
                   <button
                     type="button"
-                    className="inline-flex size-9 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:hidden"
+                    className="inline-flex size-9 items-center justify-center  text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:hidden"
                     aria-label={mobileMenuOpen ? '收起菜单' : '展开菜单'}
                     aria-expanded={mobileMenuOpen}
                     aria-controls="mobile-main-menu"

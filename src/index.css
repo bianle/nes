@@ -17,8 +17,8 @@
   --social-bg: rgba(239, 226, 201, 0.55);
   --surface: rgba(255, 250, 240, 0.82);
   --surface-2: #f1e4cb;
-  --radius: 10px;
-  --radius-sm: 6px;
+  --radius: 0px;
+  --radius-sm: 0px;
   --shadow: 4px 4px 0 rgba(200, 50, 43, 0.18);
   --shadow-sm: 2px 2px 0 rgba(200, 50, 43, 0.16);
 
@@ -384,7 +384,6 @@
   position: absolute;
   inset: 0 0 auto 0;
   height: 4px;
-  border-radius: calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0 0;
   background: repeating-linear-gradient(
     90deg,
     var(--accent) 0 18px,

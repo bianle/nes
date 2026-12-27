@@ -88,7 +88,7 @@ function PlayerPadDiagram({
 
   return (
     <div
-      className="arcade-panel flex flex-wrap items-end justify-center gap-5 rounded-[14px] px-4 py-5 sm:gap-8"
+      className="arcade-panel flex flex-wrap items-end justify-center gap-5  px-4 py-5 sm:gap-8"
       role="group"
       aria-label={`${player}P 键位示意图，点击格子修改键位`}
     >
@@ -96,26 +96,26 @@ function PlayerPadDiagram({
         <div className="grid h-full w-full grid-cols-3 grid-rows-3 gap-1 [grid-template-columns:repeat(3,2.25rem)] [grid-template-rows:repeat(3,2.25rem)]">
           {padKeyButton(
             'up',
-            'col-start-2 row-start-1 flex items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-0 text-center text-[7px] font-semibold leading-none tracking-tighter text-[var(--text-h)] sm:text-[8px]',
+            'col-start-2 row-start-1 flex items-center justify-center  border border-[var(--border)] bg-[var(--surface-2)] px-0 text-center text-[7px] font-semibold leading-none tracking-tighter text-[var(--text-h)] sm:text-[8px]',
           )}
           {padKeyButton(
             'left',
-            'col-start-1 row-start-2 flex items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-0 text-center text-[7px] font-semibold leading-none tracking-tighter text-[var(--text-h)] sm:text-[8px]',
+            'col-start-1 row-start-2 flex items-center justify-center  border border-[var(--border)] bg-[var(--surface-2)] px-0 text-center text-[7px] font-semibold leading-none tracking-tighter text-[var(--text-h)] sm:text-[8px]',
           )}
           {padKeyButton(
             'right',
-            'col-start-3 row-start-2 flex items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-0 text-center text-[7px] font-semibold leading-none tracking-tighter text-[var(--text-h)] sm:text-[8px]',
+            'col-start-3 row-start-2 flex items-center justify-center  border border-[var(--border)] bg-[var(--surface-2)] px-0 text-center text-[7px] font-semibold leading-none tracking-tighter text-[var(--text-h)] sm:text-[8px]',
           )}
           {padKeyButton(
             'down',
-            'col-start-2 row-start-3 flex items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-0 text-center text-[7px] font-semibold leading-none tracking-tighter text-[var(--text-h)] sm:text-[8px]',
+            'col-start-2 row-start-3 flex items-center justify-center  border border-[var(--border)] bg-[var(--surface-2)] px-0 text-center text-[7px] font-semibold leading-none tracking-tighter text-[var(--text-h)] sm:text-[8px]',
           )}
         </div>
       </div>
       <div className="flex shrink-0 items-end gap-2 sm:gap-3">
         <button
           type="button"
-          className={`flex h-11 min-w-[4.25rem] max-w-[5rem] cursor-pointer flex-col items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-1 py-1 transition-shadow hover:bg-[var(--bg)] focus-visible:outline-none ${listen('select') ? listeningClass : ''}`}
+          className={`flex h-11 min-w-[4.25rem] max-w-[5rem] cursor-pointer flex-col items-center justify-center  border border-[var(--border)] bg-[var(--surface-2)] px-1 py-1 transition-shadow hover:bg-[var(--bg)] focus-visible:outline-none ${listen('select') ? listeningClass : ''}`}
           aria-pressed={listen('select')}
           aria-label={
             listen('select')
@@ -140,7 +140,7 @@ function PlayerPadDiagram({
         </button>
         <button
           type="button"
-          className={`flex h-11 min-w-[4.25rem] max-w-[5rem] cursor-pointer flex-col items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-1 py-1 transition-shadow hover:bg-[var(--bg)] focus-visible:outline-none ${listen('start') ? listeningClass : ''}`}
+          className={`flex h-11 min-w-[4.25rem] max-w-[5rem] cursor-pointer flex-col items-center justify-center  border border-[var(--border)] bg-[var(--surface-2)] px-1 py-1 transition-shadow hover:bg-[var(--bg)] focus-visible:outline-none ${listen('start') ? listeningClass : ''}`}
           aria-pressed={listen('start')}
           aria-label={
             listen('start')
@@ -611,7 +611,7 @@ export default function GamePage() {
         )}
         {error && (
           <div
-            className="mb-4 space-y-2 rounded-[var(--radius-sm)] bg-red-600/12 px-[18px] py-4 text-[var(--text-h)]"
+            className="mb-4 space-y-2  bg-red-600/12 px-[18px] py-4 text-[var(--text-h)]"
             role="alert"
           >
             <p>{error}</p>
@@ -661,7 +661,7 @@ export default function GamePage() {
           </div>
           <button
             type="button"
-            className={`size-9 shrink-0 items-center justify-center rounded-[5px] border border-transparent text-[#e3ad4b] transition-colors hover:border-[var(--accent-border)] hover:bg-white/10 hover:text-[#ffd27a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+            className={`size-9 shrink-0 items-center justify-center  border border-transparent text-[#e3ad4b] transition-colors hover:border-[var(--accent-border)] hover:bg-white/10 hover:text-[#ffd27a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
               isTouchDevice ? 'hidden' : 'inline-flex'
             }`}
             aria-label="自定义按键"
@@ -675,7 +675,7 @@ export default function GamePage() {
           </button>
           <button
             type="button"
-            className={`size-9 shrink-0 items-center justify-center rounded-[5px] border border-transparent text-[#e3ad4b] transition-colors hover:border-[var(--accent-border)] hover:bg-white/10 hover:text-[#ffd27a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+            className={`size-9 shrink-0 items-center justify-center  border border-transparent text-[#e3ad4b] transition-colors hover:border-[var(--accent-border)] hover:bg-white/10 hover:text-[#ffd27a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
               isTouchDevice ? 'hidden' : 'inline-flex'
             }`}
             aria-label={gameFullscreen ? '退出全屏' : '全屏'}
@@ -702,11 +702,11 @@ export default function GamePage() {
             isTouchDevice ? 'block' : 'hidden'
           }`}
         >
-          <div className="arcade-panel pointer-events-auto mx-auto grid w-full max-w-md grid-cols-[1fr_auto_1fr] items-end gap-3 rounded-[16px] p-3">
+          <div className="arcade-panel pointer-events-auto mx-auto grid w-full max-w-md grid-cols-[1fr_auto_1fr] items-end gap-3  p-3">
             <div className="grid h-[7.5rem] w-[7.5rem] grid-cols-3 grid-rows-3 gap-1 justify-self-start">
               <button
                 type="button"
-                className={`col-start-2 row-start-1 arcade-key rounded-lg border-2 text-sm font-bold leading-none transition-all touch-none select-none ${
+                className={`col-start-2 row-start-1 arcade-key  border-2 text-sm font-bold leading-none transition-all touch-none select-none ${
                   pressedVirtualActions.has('up')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -718,7 +718,7 @@ export default function GamePage() {
               </button>
               <button
                 type="button"
-                className={`col-start-1 row-start-2 arcade-key rounded-lg border-2 text-sm font-bold leading-none transition-all touch-none select-none ${
+                className={`col-start-1 row-start-2 arcade-key  border-2 text-sm font-bold leading-none transition-all touch-none select-none ${
                   pressedVirtualActions.has('left')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -730,7 +730,7 @@ export default function GamePage() {
               </button>
               <button
                 type="button"
-                className={`col-start-3 row-start-2 arcade-key rounded-lg border-2 text-sm font-bold leading-none transition-all touch-none select-none ${
+                className={`col-start-3 row-start-2 arcade-key  border-2 text-sm font-bold leading-none transition-all touch-none select-none ${
                   pressedVirtualActions.has('right')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -742,7 +742,7 @@ export default function GamePage() {
               </button>
               <button
                 type="button"
-                className={`col-start-2 row-start-3 arcade-key rounded-lg border-2 text-sm font-bold leading-none transition-all touch-none select-none ${
+                className={`col-start-2 row-start-3 arcade-key  border-2 text-sm font-bold leading-none transition-all touch-none select-none ${
                   pressedVirtualActions.has('down')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -756,7 +756,7 @@ export default function GamePage() {
             <div className="mb-2 flex flex-col items-center justify-center gap-2">
               <button
                 type="button"
-                className={`arcade-key min-w-[4.5rem] rounded-full border-2 px-2 py-1.5 text-[10px] font-bold uppercase tracking-wider leading-none transition-all touch-none select-none ${
+                className={`arcade-key min-w-[4.5rem] border-2 px-2 py-1.5 text-[10px] font-bold uppercase tracking-wider leading-none transition-all touch-none select-none ${
                   pressedVirtualActions.has('select')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -768,7 +768,7 @@ export default function GamePage() {
               </button>
               <button
                 type="button"
-                className={`arcade-key min-w-[4.5rem] rounded-full border-2 px-2 py-1.5 text-[10px] font-bold uppercase tracking-wider leading-none transition-all touch-none select-none ${
+                className={`arcade-key min-w-[4.5rem] border-2 px-2 py-1.5 text-[10px] font-bold uppercase tracking-wider leading-none transition-all touch-none select-none ${
                   pressedVirtualActions.has('start')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -828,7 +828,7 @@ export default function GamePage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby={keysHelpTitleId}
-            className="relative z-[1] max-h-[min(90dvh,720px)] w-full max-w-xl overflow-y-auto rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] p-5 text-left shadow-[0_16px_48px_rgba(0,0,0,0.22)]"
+            className="relative z-[1] max-h-[min(90dvh,720px)] w-full max-w-xl overflow-y-auto  border border-[var(--border)] bg-[var(--bg)] p-5 text-left shadow-[0_16px_48px_rgba(0,0,0,0.22)]"
           >
             <div className="flex items-start justify-between gap-3">
               <h2
@@ -839,7 +839,7 @@ export default function GamePage() {
               </h2>
               <button
                 type="button"
-                className="inline-flex size-9 shrink-0 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text-h)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                className="inline-flex size-9 shrink-0 items-center justify-center  text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text-h)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                 aria-label="关闭"
                 onClick={() => setKeysHelpOpen(false)}
               >
@@ -851,7 +851,7 @@ export default function GamePage() {
               role="tablist"
               aria-label="玩家"
             >
-              <div className="inline-flex rounded-[var(--radius-sm)] bg-[var(--surface-2)] p-1 ring-1 ring-[var(--border)]">
+              <div className="inline-flex  bg-[var(--surface-2)] p-1 ring-1 ring-[var(--border)]">
                 <button
                   type="button"
                   id="keys-help-tab-1p"
@@ -859,7 +859,7 @@ export default function GamePage() {
                   aria-selected={keysHelpTab === '1p'}
                   aria-controls="keys-help-panel-1p"
                   tabIndex={keysHelpTab === '1p' ? 0 : -1}
-                  className={`min-w-[5.5rem] rounded-[6px] px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                  className={`min-w-[5.5rem]  px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                     keysHelpTab === '1p'
                       ? 'bg-[var(--bg)] text-[var(--text-h)] shadow-sm'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-h)]'
@@ -884,7 +884,7 @@ export default function GamePage() {
                   aria-selected={keysHelpTab === '2p'}
                   aria-controls="keys-help-panel-2p"
                   tabIndex={keysHelpTab === '2p' ? 0 : -1}
-                  className={`min-w-[5.5rem] rounded-[6px] px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                  className={`min-w-[5.5rem]  px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                     keysHelpTab === '2p'
                       ? 'bg-[var(--bg)] text-[var(--text-h)] shadow-sm'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-h)]'
@@ -955,7 +955,7 @@ export default function GamePage() {
               </span>
               <button
                 type="button"
-                className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                className={`inline-flex items-center gap-1.5  border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                   resetBindingsAck
                     ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
                     : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-h)] hover:bg-[var(--bg)]'
