@@ -74,16 +74,20 @@ export default function AppLayout() {
                   </div>
                   <button
                     type="button"
-                    className="inline-flex size-9 items-center justify-center  text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:hidden"
+                    className={`inline-flex h-6 min-h-6 w-7 shrink-0 items-center justify-center border-2 shadow-[2px_2px_0_var(--gold)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:hidden ${
+                      mobileMenuOpen
+                        ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                        : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-muted)] hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]'
+                    }`}
                     aria-label={mobileMenuOpen ? '收起菜单' : '展开菜单'}
                     aria-expanded={mobileMenuOpen}
                     aria-controls="mobile-main-menu"
                     onClick={() => setMobileMenuOpen((v) => !v)}
                   >
                     {mobileMenuOpen ? (
-                      <X className="size-4" strokeWidth={2} aria-hidden />
+                      <X className="size-3.5" strokeWidth={2} aria-hidden />
                     ) : (
-                      <Menu className="size-4" strokeWidth={2} aria-hidden />
+                      <Menu className="size-3.5" strokeWidth={2} aria-hidden />
                     )}
                   </button>
                 </div>
@@ -121,7 +125,7 @@ export default function AppLayout() {
           <main className="flex min-h-0 w-full min-w-0 flex-1 flex-col bg-[var(--bg)]">
             <Outlet />
           </main>
-          <footer className="hidden shrink-0 border-t border-dashed border-[var(--border)] bg-[var(--bg)] py-5 text-center text-xs text-[var(--text-muted)] sm:block">
+          <footer className="shrink-0 border-t border-dashed border-[var(--border)] bg-[var(--bg)] py-5 text-center text-xs text-[var(--text-muted)]">
             <div className="mx-auto w-full max-w-[min(1240px,100%)] px-4 sm:px-5">
               <p className="m-0 leading-relaxed">
                 <a
