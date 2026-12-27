@@ -212,3 +212,116 @@ export function PixelStar({ className }: IconProps) {
     </svg>
   )
 }
+
+/** 像素放大镜（搜索） */
+export function PixelSearch({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      className={className}
+      fill="currentColor"
+      shapeRendering="crispEdges"
+      aria-hidden
+    >
+      <rect x="3" y="1" width="4" height="1" />
+      <rect x="2" y="2" width="1" height="1" />
+      <rect x="7" y="2" width="1" height="1" />
+      <rect x="1" y="3" width="1" height="3" />
+      <rect x="8" y="3" width="1" height="3" />
+      <rect x="2" y="6" width="1" height="1" />
+      <rect x="7" y="6" width="1" height="1" />
+      <rect x="3" y="7" width="4" height="1" />
+      <rect x="7" y="8" width="2" height="1" />
+      <rect x="8" y="9" width="2" height="1" />
+      <rect x="9" y="10" width="2" height="1" />
+      <rect x="10" y="11" width="2" height="1" />
+    </svg>
+  )
+}
+
+/** 像素扬声器（开启） */
+export function PixelVolumeOn({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      className={className}
+      fill="currentColor"
+      shapeRendering="crispEdges"
+      aria-hidden
+    >
+      {/* 喇叭箱体 + 锥面 */}
+      <rect x="1" y="4" width="2" height="4" />
+      <rect x="3" y="4" width="3" height="4" />
+      <rect x="4" y="3" width="2" height="1" />
+      <rect x="5" y="2" width="1" height="1" />
+      <rect x="4" y="8" width="2" height="1" />
+      <rect x="5" y="9" width="1" height="1" />
+      {/* 内圈声波 */}
+      <rect x="7" y="4" width="1" height="1" />
+      <rect x="8" y="5" width="1" height="2" />
+      <rect x="7" y="7" width="1" height="1" />
+      {/* 外圈声波 */}
+      <rect x="9" y="3" width="1" height="1" />
+      <rect x="10" y="4" width="1" height="4" />
+      <rect x="9" y="8" width="1" height="1" />
+    </svg>
+  )
+}
+
+/** 像素扬声器（静音） */
+export function PixelVolumeOff({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      className={className}
+      fill="currentColor"
+      shapeRendering="crispEdges"
+      aria-hidden
+    >
+      {/* 喇叭箱体 + 锥面 */}
+      <rect x="1" y="4" width="2" height="4" />
+      <rect x="3" y="4" width="3" height="4" />
+      <rect x="4" y="3" width="2" height="1" />
+      <rect x="5" y="2" width="1" height="1" />
+      <rect x="4" y="8" width="2" height="1" />
+      <rect x="5" y="9" width="1" height="1" />
+      {/* 叉号 */}
+      <rect x="7" y="4" width="1" height="1" />
+      <rect x="8" y="5" width="1" height="1" />
+      <rect x="9" y="6" width="1" height="1" />
+      <rect x="10" y="7" width="1" height="1" />
+      <rect x="10" y="4" width="1" height="1" />
+      <rect x="9" y="5" width="1" height="1" />
+      <rect x="8" y="6" width="1" height="1" />
+      <rect x="7" y="7" width="1" height="1" />
+    </svg>
+  )
+}
+
+/** 像素外链箭头 */
+export function PixelExternalLink({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      className={className}
+      fill="currentColor"
+      shapeRendering="crispEdges"
+      aria-hidden
+    >
+      {/* 外框（右上角留缺口） */}
+      <rect x="1" y="3" width="4" height="1" />
+      <rect x="1" y="4" width="1" height="6" />
+      <rect x="1" y="10" width="8" height="1" />
+      <rect x="8" y="8" width="1" height="2" />
+      {/* 箭头 */}
+      <rect x="4" y="7" width="1" height="1" />
+      <rect x="5" y="6" width="1" height="1" />
+      <rect x="6" y="5" width="1" height="1" />
+      <rect x="7" y="4" width="1" height="1" />
+      <rect x="8" y="3" width="1" height="1" />
+      <rect x="9" y="2" width="1" height="1" />
+      <rect x="8" y="1" width="3" height="1" />
+      <rect x="10" y="1" width="1" height="3" />
+    </svg>
+  )
+}

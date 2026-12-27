@@ -1,5 +1,5 @@
-import { Volume2, VolumeX } from 'lucide-react'
 import { useEffect, useSyncExternalStore } from 'react'
+import { PixelVolumeOff, PixelVolumeOn } from './PixelArt'
 import {
   getRetroSoundEnabled,
   initRetroSound,
@@ -32,18 +32,18 @@ export default function RetroSoundToggle({
       aria-label={label}
       title={label}
       onClick={() => setRetroSoundEnabled(!enabled)}
-      className={`pixel-ui inline-flex h-7 shrink-0 items-center gap-1.5 border-2 px-2.5 text-xs leading-none tracking-wider shadow-[2px_2px_0_var(--gold)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+      className={`pixel-ui inline-flex h-7 w-7 shrink-0 items-center justify-center gap-1.5 border-2 text-xs leading-none tracking-wider shadow-[2px_2px_0_var(--gold)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:w-auto sm:justify-start sm:px-2.5 ${
         enabled
           ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] hover:bg-[var(--accent-bg)]'
           : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-muted)] hover:border-[var(--accent-border)] hover:text-[var(--accent)]'
       } ${className}`}
     >
       {enabled ? (
-        <Volume2 className="size-3 shrink-0" strokeWidth={2} aria-hidden />
+        <PixelVolumeOn className="size-3 shrink-0" />
       ) : (
-        <VolumeX className="size-3 shrink-0" strokeWidth={2} aria-hidden />
+        <PixelVolumeOff className="size-3 shrink-0" />
       )}
-      <span>8-BIT</span>
+      <span className="hidden sm:inline">8-BIT</span>
     </button>
   )
 }
