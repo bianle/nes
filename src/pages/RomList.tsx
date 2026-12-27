@@ -32,7 +32,7 @@ export default function RomList() {
         {roms.map((rom, index) => (
           <li key={rom.id} className="min-h-0 min-w-0">
             <Link
-              className="retro-card group flex h-full min-h-[6.5rem] flex-row items-start gap-3  bg-[var(--surface-2)] p-3 pt-4 text-inherit no-underline hover:bg-[var(--accent-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--accent)] sm:gap-3.5 sm:p-3.5 sm:pt-4"
+              className="retro-card group flex h-full min-h-[6.5rem] flex-row items-start gap-3  bg-[var(--surface-2)] p-3 pt-4 text-inherit no-underline hover:bg-[var(--gold-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--accent)] sm:gap-3.5 sm:p-3.5 sm:pt-4"
               to={`/game/${rom.id}`}
             >
               <div className="relative shrink-0">
