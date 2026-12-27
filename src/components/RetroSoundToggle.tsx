@@ -43,7 +43,7 @@ export default function RetroSoundToggle({
       ) : (
         <VolumeX className="size-3 shrink-0" strokeWidth={2} aria-hidden />
       )}
-      <span className="hidden sm:inline">8-BIT</span>
+      <span>8-BIT</span>
     </button>
   )
 }
