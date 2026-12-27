@@ -6,11 +6,11 @@ import { PixelPadIcon } from '../components/PixelArt'
 import RetroSoundToggle from '../components/RetroSoundToggle'
 import { useGlobalSearch } from '../context/GlobalSearchContext'
 
-function navLinkClassName({ isActive }: { isActive: boolean }) {
-  return `pixel-ui inline-flex h-6 min-h-6 shrink-0 items-center self-start border-2 px-2 text-xs leading-none tracking-wider no-underline shadow-[2px_2px_0_var(--gold)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:self-auto sm:px-2.5 ${
+function navSegmentClassName({ isActive }: { isActive: boolean }) {
+  return `pixel-ui inline-flex h-full shrink-0 flex-1 items-center justify-center whitespace-nowrap px-3 text-xs leading-none tracking-wider no-underline transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--accent)] ${
     isActive
-      ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
-      : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-muted)] hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]'
+      ? 'bg-[var(--accent)] text-white'
+      : 'text-[var(--text-muted)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]'
   }`
 }
 
@@ -40,7 +40,7 @@ export default function AppLayout() {
                 <div className="flex min-w-0 items-center gap-2 sm:gap-3">
                   <button
                     type="button"
-                    className={`inline-flex h-6 min-h-6 shrink-0 items-center gap-1.5 border-2 px-2 text-xs leading-none shadow-[2px_2px_0_var(--gold)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:gap-2 sm:px-2.5 ${
+                    className={`inline-flex h-7 min-h-7 shrink-0 items-center gap-1.5 border-2 px-2 text-xs leading-none shadow-[2px_2px_0_var(--gold)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:gap-2 sm:px-2.5 ${
                       isOpen
                         ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
                         : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-muted)] hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]'
@@ -57,13 +57,13 @@ export default function AppLayout() {
                     </span>
                   </button>
                   <nav
-                    className="hidden shrink-0 items-center gap-2 sm:flex sm:gap-3"
+                    className="hidden h-7 shrink-0 items-stretch divide-x-2 divide-[var(--border)] border-2 border-[var(--border)] bg-[var(--surface-2)] shadow-[2px_2px_0_var(--gold)] sm:flex"
                     aria-label="主导航"
                   >
-                    <NavLink to="/" end className={navLinkClassName}>
+                    <NavLink to="/" end className={navSegmentClassName}>
                       游戏库
                     </NavLink>
-                    <NavLink to="/about" className={navLinkClassName}>
+                    <NavLink to="/about" className={navSegmentClassName}>
                       关于
                     </NavLink>
                   </nav>
@@ -74,7 +74,7 @@ export default function AppLayout() {
                   </div>
                   <button
                     type="button"
-                    className={`inline-flex h-6 min-h-6 w-7 shrink-0 items-center justify-center border-2 shadow-[2px_2px_0_var(--gold)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:hidden ${
+                    className={`inline-flex h-7 min-h-7 w-7 shrink-0 items-center justify-center border-2 shadow-[2px_2px_0_var(--gold)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:hidden ${
                       mobileMenuOpen
                         ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
                         : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-muted)] hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]'
@@ -98,18 +98,21 @@ export default function AppLayout() {
                 id="mobile-main-menu"
                 className="border-t border-[var(--border)] bg-[var(--bg)] px-4 py-3 sm:hidden"
               >
-                <nav className="flex flex-col gap-3" aria-label="主导航">
+                <nav
+                  className="flex h-7 w-full items-stretch divide-x-2 divide-[var(--border)] border-2 border-[var(--border)] bg-[var(--surface-2)] shadow-[2px_2px_0_var(--gold)]"
+                  aria-label="主导航"
+                >
                   <NavLink
                     to="/"
                     end
-                    className={navLinkClassName}
+                    className={navSegmentClassName}
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     游戏库
                   </NavLink>
                   <NavLink
                     to="/about"
-                    className={navLinkClassName}
+                    className={navSegmentClassName}
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     关于
