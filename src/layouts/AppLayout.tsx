@@ -21,7 +21,7 @@ export default function AppLayout() {
   return (
     <div className="flex min-h-0 w-full flex-1 flex-col bg-[var(--bg)] text-left">
       <SimpleBar className="h-full min-h-0 w-full flex-1">
-        <div className="flex min-h-full flex-col">
+        <div className="flex min-h-[100svh] flex-col">
           <header className="sticky top-0 z-20 shrink-0 border-b-2 border-[var(--border)] bg-[var(--bg)]">
             <div className="h-1 w-full bg-[repeating-linear-gradient(90deg,var(--accent)_0_18px,var(--gold)_18px_36px)]" />
             <div className="mx-auto flex h-12 w-full max-w-[min(1240px,100%)] items-center gap-4 px-4 sm:px-5">
