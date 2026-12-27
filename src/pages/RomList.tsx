@@ -11,13 +11,13 @@ export default function RomList() {
         <div className="relative flex items-center gap-5">
           <PixelMushroom className="pixel-float h-14 w-14 shrink-0 drop-shadow-[2px_2px_0_rgba(0,0,0,0.18)] sm:h-16 sm:w-16" />
           <div className="min-w-0 flex-1">
-            <p className="m-0 font-mono text-[10px] font-bold uppercase tracking-[0.26em] text-[var(--accent)]">
+            <p className="pixel-ui m-0 text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
               FAMICOM · 8-BIT ARCADE
             </p>
             <h1 className="pixel-text m-0 mt-2 text-left text-2xl leading-none tracking-[0.04em] text-[var(--text-h)] max-lg:text-xl">
               插上卡带，重开一局
             </h1>
-            <p className="m-0 mt-2.5 text-xs leading-relaxed text-[var(--text-muted)] sm:text-sm">
+            <p className="pixel-ui m-0 mt-2.5 text-xs leading-relaxed text-[var(--text-muted)]">
               红白机像素游戏厅 · 共 {roms.length} 盘卡带 · 挑一盘开始吧
             </p>
           </div>
@@ -42,16 +42,16 @@ export default function RomList() {
                   imgClassName="block h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
                 />
                 <span className="pointer-events-none absolute inset-0 flex items-end justify-end p-1.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-                  <span className="rounded-[3px] bg-[var(--accent)] px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-wider text-white shadow-[1px_1px_0_var(--gold)]">
+                  <span className="pixel-ui rounded-[3px] bg-[var(--accent)] px-1.5 py-0.5 text-[10px] tracking-wider text-white shadow-[1px_1px_0_var(--gold)]">
                     PLAY
                   </span>
                 </span>
               </div>
               <div className="flex min-h-0 min-w-0 flex-1 flex-col self-stretch gap-1.5">
-                <span className="font-mono text-[10px] font-bold leading-none tracking-[0.18em] text-[var(--gold)]">
+                <span className="pixel-ui text-xs leading-none tracking-[0.14em] text-[var(--gold)]">
                   NO.{String(index + 1).padStart(2, '0')}
                 </span>
-                <span className="line-clamp-2 text-[14px] font-semibold leading-snug text-[var(--text-h)] sm:text-[15px]">
+                <span className="pixel-ui line-clamp-2 text-[14px] leading-snug text-[var(--text-h)] sm:text-[15px]">
                   {rom.title}
                 </span>
                 {rom.tags.length > 0 && (
@@ -59,7 +59,7 @@ export default function RomList() {
                     {rom.tags.map((tag, i) => (
                       <span
                         key={`${rom.id}-${tag}-${i}`}
-                        className="rounded-[3px] border border-[var(--accent-border)] bg-[var(--surface)] px-1.5 py-0.5 text-[10px] font-medium leading-none text-[var(--accent)]"
+                        className="pixel-ui rounded-[3px] border border-[var(--accent-border)] bg-[var(--surface)] px-1.5 py-0.5 text-[11px] leading-none text-[var(--accent)]"
                       >
                         {tag}
                       </span>

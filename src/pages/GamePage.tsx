@@ -653,7 +653,7 @@ export default function GamePage() {
           aria-label="游戏工具"
         >
           <div
-            className="flex flex-1 items-center gap-1.5 pl-1 font-mono text-[9px] font-bold tracking-[0.2em] text-[#e3ad4b]"
+            className="pixel-ui flex flex-1 items-center gap-1.5 pl-1 text-xs tracking-[0.16em] text-[#e3ad4b]"
             aria-hidden
           >
             <span className="size-1.5 rounded-full bg-[#f05a4b] shadow-[0_0_6px_#f05a4b]" />
@@ -690,7 +690,7 @@ export default function GamePage() {
             )}
           </button>
           <div
-            className="flex flex-1 items-center justify-end gap-1.5 pr-1 font-mono text-[9px] font-bold tracking-[0.2em] text-zinc-500"
+            className="pixel-ui flex flex-1 items-center justify-end gap-1.5 pr-1 text-xs tracking-[0.16em] text-zinc-500"
             aria-hidden
           >
             <span className="hidden sm:inline">8-BIT</span>
@@ -783,7 +783,7 @@ export default function GamePage() {
               <div className="flex items-center gap-2">
               <button
                 type="button"
-                className={`arcade-key size-14 rounded-full border-2 text-base font-extrabold transition-all touch-none select-none ${
+                className={`pixel-ui arcade-key size-14 rounded-full border-2 text-lg transition-all touch-none select-none ${
                   pressedVirtualActions.has('b')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -795,7 +795,7 @@ export default function GamePage() {
               </button>
               <button
                 type="button"
-                className={`arcade-key size-14 rounded-full border-2 text-base font-extrabold transition-all touch-none select-none ${
+                className={`pixel-ui arcade-key size-14 rounded-full border-2 text-lg transition-all touch-none select-none ${
                   pressedVirtualActions.has('a')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'

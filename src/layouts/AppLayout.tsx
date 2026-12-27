@@ -8,7 +8,7 @@ import ThemeToggle from '../components/ThemeToggle'
 import { useGlobalSearch } from '../context/GlobalSearchContext'
 
 function navLinkClassName({ isActive }: { isActive: boolean }) {
-  return `inline-flex h-6 items-center text-sm font-semibold leading-none no-underline transition-colors focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+  return `pixel-ui inline-flex h-6 items-center text-sm font-semibold leading-none no-underline transition-colors focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
     isActive
       ? 'text-[var(--accent)] underline decoration-2 underline-offset-[6px] decoration-[var(--gold)]'
       : 'text-[var(--text-muted)] hover:text-[var(--accent)]'
@@ -132,7 +132,7 @@ export default function AppLayout() {
                   href="https://bianle.me"
                   target="_blank"
                   rel="noopener"
-                  className="font-mono tracking-[0.12em] transition-colors hover:text-[var(--accent)]"
+                  className="pixel-ui tracking-[0.12em] transition-colors hover:text-[var(--accent)]"
                 >
                   bianle.me
                 </a>

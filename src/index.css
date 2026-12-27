@@ -23,9 +23,10 @@
   --shadow-sm: 2px 2px 0 rgba(200, 50, 43, 0.16);
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
-  --pixel: ui-monospace, 'Cascadia Mono', 'Courier New', Consolas, monospace;
+  --pixel: 'Fusion Pixel 12px Proportional SC', ui-monospace, 'Cascadia Mono',
+    'Courier New', Consolas, monospace;
+  --heading: var(--pixel);
 
   /* 16px：与 Tailwind rem 默认一致（如 h-6=24px）；正文字号见 body */
   font-size: 16px;
@@ -348,9 +349,15 @@
 /* ---------- 红白机 / 街机风格点缀 ---------- */
 .pixel-text {
   font-family: var(--pixel);
-  font-weight: 800;
+  font-weight: 400;
   letter-spacing: 0.06em;
   text-shadow: 2px 2px 0 color-mix(in srgb, var(--gold) 55%, transparent);
+}
+
+.pixel-ui {
+  font-family: var(--pixel);
+  font-weight: 400;
+  letter-spacing: 0.02em;
 }
 
 .pixel-grid {
