@@ -6,7 +6,7 @@ export default function AboutPage() {
           关于本站
         </h1>
         <p className="pixel-text m-0 mb-6 text-2xl leading-snug tracking-[0.02em] text-[var(--text-h)]">
-          有些光，是从一块像素屏幕里亮起来的。
+          像素很小，却装下了整个夏天
         </p>
         <div className="flex flex-col gap-4 text-xs leading-relaxed text-[var(--text)]">
           <p className="m-0">
