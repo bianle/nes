@@ -88,7 +88,7 @@ function PlayerPadDiagram({
 
   return (
     <div
-      className="flex flex-wrap items-end justify-center gap-5 sm:gap-8 py-4"
+      className="arcade-panel flex flex-wrap items-end justify-center gap-5 rounded-[14px] px-4 py-5 sm:gap-8"
       role="group"
       aria-label={`${player}P 键位示意图，点击格子修改键位`}
     >
@@ -169,7 +169,7 @@ function PlayerPadDiagram({
           <>
             <button
               type="button"
-              className={`flex h-14 w-14 shrink-0 cursor-pointer flex-col items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-1 py-1 transition-shadow hover:bg-[var(--bg)] focus-visible:outline-none ${listen('a') ? listeningClass : ''}`}
+              className={`arcade-key flex h-14 w-14 shrink-0 cursor-pointer flex-col items-center justify-center rounded-full border-2 border-[var(--accent-border)] bg-[var(--surface)] px-1 py-1 transition-all hover:bg-[var(--bg)] focus-visible:outline-none ${listen('a') ? listeningClass : ''}`}
               aria-pressed={listen('a')}
               aria-label={
                 listen('a')
@@ -194,7 +194,7 @@ function PlayerPadDiagram({
             </button>
             <button
               type="button"
-              className={`flex h-14 w-14 shrink-0 cursor-pointer flex-col items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-1 py-1 transition-shadow hover:bg-[var(--bg)] focus-visible:outline-none ${listen('b') ? listeningClass : ''}`}
+              className={`arcade-key flex h-14 w-14 shrink-0 cursor-pointer flex-col items-center justify-center rounded-full border-2 border-[var(--accent-border)] bg-[var(--surface)] px-1 py-1 transition-all hover:bg-[var(--bg)] focus-visible:outline-none ${listen('b') ? listeningClass : ''}`}
               aria-pressed={listen('b')}
               aria-label={
                 listen('b')
@@ -222,7 +222,7 @@ function PlayerPadDiagram({
           <>
             <button
               type="button"
-              className={`flex h-14 w-14 shrink-0 cursor-pointer flex-col items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-1 py-1 transition-shadow hover:bg-[var(--bg)] focus-visible:outline-none ${listen('b') ? listeningClass : ''}`}
+              className={`arcade-key flex h-14 w-14 shrink-0 cursor-pointer flex-col items-center justify-center rounded-full border-2 border-[var(--accent-border)] bg-[var(--surface)] px-1 py-1 transition-all hover:bg-[var(--bg)] focus-visible:outline-none ${listen('b') ? listeningClass : ''}`}
               aria-pressed={listen('b')}
               aria-label={
                 listen('b')
@@ -247,7 +247,7 @@ function PlayerPadDiagram({
             </button>
             <button
               type="button"
-              className={`flex h-14 w-14 shrink-0 cursor-pointer flex-col items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-1 py-1 transition-shadow hover:bg-[var(--bg)] focus-visible:outline-none ${listen('a') ? listeningClass : ''}`}
+              className={`arcade-key flex h-14 w-14 shrink-0 cursor-pointer flex-col items-center justify-center rounded-full border-2 border-[var(--accent-border)] bg-[var(--surface)] px-1 py-1 transition-all hover:bg-[var(--bg)] focus-visible:outline-none ${listen('a') ? listeningClass : ''}`}
               aria-pressed={listen('a')}
               aria-label={
                 listen('a')
@@ -648,13 +648,20 @@ export default function GamePage() {
         </div>
 
         <div
-          className="z-[2] flex w-full shrink-0 items-center justify-center gap-2 bg-black px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+          className="z-[2] flex w-full shrink-0 items-center justify-center gap-2 border-t-2 border-[var(--accent-border)] bg-[#120d0b] px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
           role="toolbar"
           aria-label="游戏工具"
         >
+          <div
+            className="flex flex-1 items-center gap-1.5 pl-1 font-mono text-[9px] font-bold tracking-[0.2em] text-[#e3ad4b]"
+            aria-hidden
+          >
+            <span className="size-1.5 rounded-full bg-[#f05a4b] shadow-[0_0_6px_#f05a4b]" />
+            <span className="hidden sm:inline">POWER</span>
+          </div>
           <button
             type="button"
-            className={`size-9 shrink-0 items-center justify-center rounded-md text-zinc-400 transition-colors hover:bg-white/10 hover:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+            className={`size-9 shrink-0 items-center justify-center rounded-[5px] border border-transparent text-[#e3ad4b] transition-colors hover:border-[var(--accent-border)] hover:bg-white/10 hover:text-[#ffd27a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
               isTouchDevice ? 'hidden' : 'inline-flex'
             }`}
             aria-label="自定义按键"
@@ -668,7 +675,7 @@ export default function GamePage() {
           </button>
           <button
             type="button"
-            className={`size-9 shrink-0 items-center justify-center rounded-md text-zinc-400 transition-colors hover:bg-white/10 hover:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+            className={`size-9 shrink-0 items-center justify-center rounded-[5px] border border-transparent text-[#e3ad4b] transition-colors hover:border-[var(--accent-border)] hover:bg-white/10 hover:text-[#ffd27a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
               isTouchDevice ? 'hidden' : 'inline-flex'
             }`}
             aria-label={gameFullscreen ? '退出全屏' : '全屏'}
@@ -682,6 +689,12 @@ export default function GamePage() {
               <Maximize size={20} strokeWidth={2} aria-hidden />
             )}
           </button>
+          <div
+            className="flex flex-1 items-center justify-end gap-1.5 pr-1 font-mono text-[9px] font-bold tracking-[0.2em] text-zinc-500"
+            aria-hidden
+          >
+            <span className="hidden sm:inline">8-BIT</span>
+          </div>
         </div>
 
         <div
@@ -689,11 +702,11 @@ export default function GamePage() {
             isTouchDevice ? 'block' : 'hidden'
           }`}
         >
-          <div className="pointer-events-auto mx-auto grid w-full max-w-md grid-cols-[1fr_auto_1fr] items-end gap-3 rounded-xl bg-transparent p-2">
+          <div className="arcade-panel pointer-events-auto mx-auto grid w-full max-w-md grid-cols-[1fr_auto_1fr] items-end gap-3 rounded-[16px] p-3">
             <div className="grid h-[7.5rem] w-[7.5rem] grid-cols-3 grid-rows-3 gap-1 justify-self-start">
               <button
                 type="button"
-                className={`col-start-2 row-start-1 rounded-md border text-xs font-semibold leading-none transition-colors touch-none select-none ${
+                className={`col-start-2 row-start-1 arcade-key rounded-lg border-2 text-sm font-bold leading-none transition-all touch-none select-none ${
                   pressedVirtualActions.has('up')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -705,7 +718,7 @@ export default function GamePage() {
               </button>
               <button
                 type="button"
-                className={`col-start-1 row-start-2 rounded-md border text-xs font-semibold leading-none transition-colors touch-none select-none ${
+                className={`col-start-1 row-start-2 arcade-key rounded-lg border-2 text-sm font-bold leading-none transition-all touch-none select-none ${
                   pressedVirtualActions.has('left')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -717,7 +730,7 @@ export default function GamePage() {
               </button>
               <button
                 type="button"
-                className={`col-start-3 row-start-2 rounded-md border text-xs font-semibold leading-none transition-colors touch-none select-none ${
+                className={`col-start-3 row-start-2 arcade-key rounded-lg border-2 text-sm font-bold leading-none transition-all touch-none select-none ${
                   pressedVirtualActions.has('right')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -729,7 +742,7 @@ export default function GamePage() {
               </button>
               <button
                 type="button"
-                className={`col-start-2 row-start-3 rounded-md border text-xs font-semibold leading-none transition-colors touch-none select-none ${
+                className={`col-start-2 row-start-3 arcade-key rounded-lg border-2 text-sm font-bold leading-none transition-all touch-none select-none ${
                   pressedVirtualActions.has('down')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -743,7 +756,7 @@ export default function GamePage() {
             <div className="mb-2 flex flex-col items-center justify-center gap-2">
               <button
                 type="button"
-                className={`min-w-[4.5rem] rounded-md border px-2 py-1 text-[11px] font-medium leading-none transition-colors touch-none select-none ${
+                className={`arcade-key min-w-[4.5rem] rounded-full border-2 px-2 py-1.5 text-[10px] font-bold uppercase tracking-wider leading-none transition-all touch-none select-none ${
                   pressedVirtualActions.has('select')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -755,7 +768,7 @@ export default function GamePage() {
               </button>
               <button
                 type="button"
-                className={`min-w-[4.5rem] rounded-md border px-2 py-1 text-[11px] font-medium leading-none transition-colors touch-none select-none ${
+                className={`arcade-key min-w-[4.5rem] rounded-full border-2 px-2 py-1.5 text-[10px] font-bold uppercase tracking-wider leading-none transition-all touch-none select-none ${
                   pressedVirtualActions.has('start')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -770,7 +783,7 @@ export default function GamePage() {
               <div className="flex items-center gap-2">
               <button
                 type="button"
-                className={`size-14 rounded-full border text-sm font-bold transition-colors touch-none select-none ${
+                className={`arcade-key size-14 rounded-full border-2 text-base font-extrabold transition-all touch-none select-none ${
                   pressedVirtualActions.has('b')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -782,7 +795,7 @@ export default function GamePage() {
               </button>
               <button
                 type="button"
-                className={`size-14 rounded-full border text-sm font-bold transition-colors touch-none select-none ${
+                className={`arcade-key size-14 rounded-full border-2 text-base font-extrabold transition-all touch-none select-none ${
                   pressedVirtualActions.has('a')
                     ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]'
                     : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'

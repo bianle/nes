@@ -17,7 +17,7 @@ export const ACCENT_PRESETS: {
   /** 色块展示用（浅色主题主色） */
   swatch: string
 }[] = [
-  { id: 'rose', label: '玫粉', swatch: '#9d174d' },
+  { id: 'rose', label: '红白机红', swatch: '#c8322b' },
   { id: 'violet', label: '紫罗兰', swatch: '#6d28d9' },
   { id: 'amber', label: '琥珀', swatch: '#b45309' },
   { id: 'coral', label: '珊瑚红', swatch: '#f56565' },

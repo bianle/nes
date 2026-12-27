@@ -1,14 +1,16 @@
-import { Gamepad, Menu, Search, X } from 'lucide-react'
+import { Menu, Search, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import SimpleBar from 'simplebar-react'
 import AccentPicker from '../components/AccentPicker'
+import { PixelPadIcon } from '../components/PixelArt'
+import RetroSoundToggle from '../components/RetroSoundToggle'
 import { useGlobalSearch } from '../context/GlobalSearchContext'
 
 function navLinkClassName({ isActive }: { isActive: boolean }) {
-  return `inline-flex h-6 items-center text-sm font-medium leading-none no-underline transition-colors focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+  return `inline-flex h-6 items-center text-sm font-semibold leading-none no-underline transition-colors focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
     isActive
-      ? 'text-[var(--accent)]'
+      ? 'text-[var(--accent)] underline decoration-2 underline-offset-[6px] decoration-[var(--gold)]'
       : 'text-[var(--text-muted)] hover:text-[var(--accent)]'
   }`
 }
@@ -21,18 +23,19 @@ export default function AppLayout() {
     <div className="flex min-h-0 w-full flex-1 flex-col bg-[var(--bg)] text-left">
       <SimpleBar className="h-full min-h-0 w-full flex-1">
         <div className="flex min-h-full flex-col">
-          <header className="sticky top-0 z-20 shrink-0 border-b border-[var(--border)] bg-[var(--bg)]">
+          <header className="sticky top-0 z-20 shrink-0 border-b-2 border-[var(--border)] bg-[var(--bg)]">
+            <div className="h-1 w-full bg-[repeating-linear-gradient(90deg,var(--accent)_0_18px,var(--gold)_18px_36px)]" />
             <div className="mx-auto flex h-12 max-w-[min(1200px,100%)] items-center gap-4 px-4 sm:px-5">
               <Link
                 to="/"
-                className="inline-flex min-w-0 shrink items-center gap-2 text-lg font-semibold tracking-tight text-[var(--text-h)] no-underline transition-opacity hover:opacity-80 focus-visible:rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                className="group inline-flex min-w-0 shrink items-center gap-2 text-lg font-semibold tracking-tight text-[var(--text-h)] no-underline transition-opacity hover:opacity-90 focus-visible:rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
-                <Gamepad
-                  className="size-8 shrink-0 text-[var(--accent)]"
-                  strokeWidth={2}
-                  aria-hidden
-                />
-                <span className="truncate">小霸王其乐无穷</span>
+                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-[6px] border-2 border-[var(--accent)] bg-[var(--surface)] shadow-[2px_2px_0_var(--gold)] transition-transform group-hover:-translate-y-0.5">
+                  <PixelPadIcon className="h-4 w-6" />
+                </span>
+                <span className="pixel-text truncate text-[15px] text-[var(--text-h)]">
+                  小霸王其乐无穷
+                </span>
               </Link>
               <div className="flex min-w-0 flex-1 items-center justify-end gap-3 sm:gap-5">
                 <div className="flex min-w-0 items-center gap-5 sm:gap-7">
@@ -67,8 +70,9 @@ export default function AppLayout() {
                   </nav>
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
-                  <div className="hidden sm:flex sm:items-center">
+                  <div className="hidden items-center gap-1.5 sm:flex">
                     <AccentPicker />
+                    <RetroSoundToggle />
                   </div>
                   <button
                     type="button"
@@ -109,8 +113,9 @@ export default function AppLayout() {
                     关于
                   </NavLink>
                 </nav>
-                <div className="mt-3 border-t border-[var(--border)] pt-3">
+                <div className="mt-3 flex items-center gap-3 border-t border-[var(--border)] pt-3">
                   <AccentPicker />
+                  <RetroSoundToggle />
                 </div>
               </div>
             )}
@@ -119,14 +124,14 @@ export default function AppLayout() {
           <main className="flex min-h-0 w-full min-w-0 flex-1 flex-col bg-[var(--bg)]">
             <Outlet />
           </main>
-          <footer className="hidden shrink-0 bg-[var(--bg)] py-5 text-center text-xs text-[var(--text-muted)] sm:block">
+          <footer className="hidden shrink-0 border-t border-dashed border-[var(--border)] bg-[var(--bg)] py-5 text-center text-xs text-[var(--text-muted)] sm:block">
             <div className="mx-auto max-w-[min(1200px,100%)] px-4 sm:px-5">
               <p className="m-0 leading-relaxed">
                 <a
                   href="https://bianle.me"
                   target="_blank"
                   rel="noopener"
-                  className="transition-colors hover:text-[var(--text)]"
+                  className="font-mono tracking-[0.12em] transition-colors hover:text-[var(--accent)]"
                 >
                   bianle.me
                 </a>
