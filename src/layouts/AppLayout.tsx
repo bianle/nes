@@ -61,15 +61,13 @@ export default function AppLayout() {
           <main className="flex min-h-0 w-full min-w-0 flex-1 flex-col bg-[var(--bg)]">
             <Outlet />
           </main>
-          <footer className="shrink-0 border-t border-dashed border-[var(--border)] bg-[var(--bg)] py-5 text-center text-xs text-[var(--text-muted)]">
+          <footer className="relative shrink-0 border-t-2 border-[var(--border)] bg-[var(--bg)] py-5 text-center text-xs text-[var(--text-muted)]">
             <div className="mx-auto w-full max-w-[min(1240px,100%)] px-4 sm:px-5">
               <p className="m-0 flex flex-wrap items-center justify-center gap-3 leading-relaxed">
                 {footerLinks.map((link, index) => (
                   <Fragment key={link.label}>
                     {index > 0 && (
-                      <span aria-hidden className="text-[var(--border)]">
-                        /
-                      </span>
+                      <span aria-hidden className="size-1 shrink-0 bg-[var(--border)]" />
                     )}
                     {'to' in link ? (
                       <Link
